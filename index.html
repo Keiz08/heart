@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <meta property="og:title" content="I love" />
+  <meta property="og:title" content="I Love You" />
   <meta property="og:description" content="Chạm để mở món quà nhỏ kèm nhạc." />
-  <title>I love</title>
+  <title>I Love You</title>
   <style>
     :root {
       color-scheme: dark;
       --pink-soft: #ffb5d5;
-      --pink-glow: rgba(242, 138, 188, 0.45);
-      --glass-bg: rgba(18, 12, 22, 0.62);
-      --glass-border: rgba(255, 198, 226, 0.24);
+      --pink-glow: rgba(242, 138, 188, 0.48);
+      --glass-bg: rgba(18, 10, 22, 0.66);
+      --glass-border: rgba(255, 200, 228, 0.25);
     }
 
     * {
@@ -28,7 +28,7 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: #000000;
+      background: radial-gradient(circle at 50% 42%, #140612 0%, #050206 52%, #000000 100%);
       color: #fff5fa;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       touch-action: none;
@@ -43,14 +43,12 @@
       height: 100%;
       display: block;
       cursor: grab;
-      image-rendering: auto;
     }
 
     #sceneCanvas:active {
       cursor: grabbing;
     }
 
-    /* Màn hình chào để trình duyệt điện thoại cho phép phát nhạc ngay khi chạm */
     #introOverlay {
       position: fixed;
       inset: 0;
@@ -59,7 +57,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at 50% 44%, rgba(56, 22, 42, 0.46) 0%, rgba(0, 0, 0, 0.80) 68%, rgba(0, 0, 0, 0.92) 100%);
+      background: radial-gradient(circle at 50% 44%, rgba(62, 20, 44, 0.42) 0%, rgba(0, 0, 0, 0.78) 68%, rgba(0, 0, 0, 0.92) 100%);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       transition: opacity 0.65s ease, visibility 0.65s ease;
@@ -72,20 +70,20 @@
     }
 
     .intro-card {
-      width: min(320px, 88vw);
-      padding: 30px 24px 26px;
+      width: min(330px, 88vw);
+      padding: 32px 24px 28px;
       border-radius: 26px;
       text-align: center;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 36px rgba(242, 138, 188, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.74), 0 0 42px rgba(242, 138, 188, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .intro-heart {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
@@ -94,59 +92,59 @@
     }
 
     .intro-heart svg {
-      width: 54px;
-      height: 54px;
-      filter: drop-shadow(0 0 14px rgba(255, 136, 190, 0.72));
+      width: 56px;
+      height: 56px;
+      filter: drop-shadow(0 0 16px rgba(255, 136, 190, 0.78));
     }
 
     @keyframes softBeat {
       0%, 100% { transform: scale(1); }
-      18% { transform: scale(1.1); }
+      18% { transform: scale(1.11); }
       34% { transform: scale(0.98); }
       50% { transform: scale(1.07); }
     }
 
     .intro-title {
       margin: 0 0 8px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
+      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #ffe8f3;
+      letter-spacing: 0.6px;
+      color: #ffedf5;
+      text-shadow: 0 0 18px rgba(255, 152, 200, 0.36);
     }
 
     .intro-sub {
       margin: 0 0 22px;
       font-size: 13.5px;
       line-height: 1.5;
-      color: rgba(255, 224, 238, 0.76);
+      color: rgba(255, 224, 238, 0.78);
     }
 
     #openGiftBtn {
       appearance: none;
       border: 0;
       border-radius: 999px;
-      padding: 13px 34px;
+      padding: 13px 36px;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.4px;
       color: #210915;
-      background: linear-gradient(135deg, #ffd1e5 0%, #f592c2 55%, #f7d98c 100%);
-      box-shadow: 0 8px 26px var(--pink-glow), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      background: linear-gradient(135deg, #ffd4e7 0%, #f592c2 55%, #f8db90 100%);
+      box-shadow: 0 8px 28px var(--pink-glow), 0 0 0 1px rgba(255, 255, 255, 0.28) inset;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     #openGiftBtn:hover {
       filter: brightness(1.06);
-      box-shadow: 0 10px 30px rgba(242, 138, 188, 0.62);
+      box-shadow: 0 10px 32px rgba(242, 138, 188, 0.66);
     }
 
     #openGiftBtn:active {
       transform: scale(0.96);
     }
 
-    /* Thanh điều khiển nổi gọn gàng phía dưới */
     #controls {
       position: fixed;
       left: 50%;
@@ -158,10 +156,10 @@
       gap: 8px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(16, 12, 20, 0.56);
-      border: 1px solid rgba(255, 210, 232, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(16, 10, 20, 0.58);
+      border: 1px solid rgba(255, 210, 232, 0.20);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.45s ease;
@@ -192,7 +190,7 @@
     }
 
     .ctrl-btn:hover {
-      background: rgba(255, 168, 206, 0.22);
+      background: rgba(255, 168, 206, 0.24);
     }
 
     .ctrl-btn:active {
@@ -201,7 +199,7 @@
 
     .ctrl-btn.active {
       color: #ff9ec9;
-      background: rgba(255, 168, 206, 0.16);
+      background: rgba(255, 168, 206, 0.17);
     }
 
     .ctrl-btn svg {
@@ -217,7 +215,7 @@
     .ctrl-sep {
       width: 1px;
       height: 18px;
-      background: rgba(255, 220, 236, 0.16);
+      background: rgba(255, 220, 236, 0.18);
     }
 
     #audioToast {
@@ -225,13 +223,13 @@
       top: max(14px, env(safe-area-inset-top, 14px));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 12;
+      z-index: 14;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 12.5px;
       color: #ffe8f3;
-      background: rgba(34, 16, 26, 0.84);
-      border: 1px solid rgba(255, 190, 220, 0.25);
+      background: rgba(34, 16, 26, 0.88);
+      border: 1px solid rgba(255, 190, 220, 0.28);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -244,23 +242,23 @@
   </style>
 </head>
 <body>
-  <canvas id="sceneCanvas" aria-label="Hoạt ảnh trái tim 3D I love you"></canvas>
+  <canvas id="sceneCanvas" aria-label="Hoạt ảnh trái tim 3D I Love You"></canvas>
 
-  <div id="introOverlay" role="dialog" aria-modal="true" aria-label="Mở quà">
+  <div id="introOverlay" role="dialog" aria-modal="true" aria-label="Mở quà I Love You">
     <div class="intro-card">
       <div class="intro-heart" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="url(#heartGrad)">
           <defs>
             <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffd9ea" />
-              <stop offset="55%" stop-color="#f28abc" />
-              <stop offset="100%" stop-color="#d85b92" />
+              <stop offset="0%" stop-color="#ffe0ef" />
+              <stop offset="52%" stop-color="#f28abc" />
+              <stop offset="100%" stop-color="#d44d8a" />
             </linearGradient>
           </defs>
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
       </div>
-      <h1 class="intro-title">I love</h1>
+      <h1 class="intro-title">I Love You</h1>
       <p class="intro-sub">Bật âm lượng và chạm bên dưới<br />để mở món quà nhỏ này nhé.</p>
       <button id="openGiftBtn" type="button">Mở quà</button>
     </div>
@@ -317,90 +315,46 @@
     (() => {
       "use strict";
 
-      // ===================== CẤU HÌNH CẢNH 3D & THỜI GIAN =====================
+      // ===================== CẤU HÌNH NHANH =====================
       const CONFIG = {
-        TEXT_CONTENT: "I  LOVE  YOU",
+        TEXT_CONTENT: "I Love You",
         MUSIC_VOLUME: 0.78,
 
-        BASE_DIM: 760,
-        FOV: 860,
-        CAM_DIST: 9.15,
-        CAM_PITCH: 0.29, // ~16.6° nhìn hơi chếch từ trên xuống
+        TARGET_Y: 0.02,
+        BASE_DIST: 9.0,
+        BASE_PITCH: 0.28, // ~16° nhìn hơi chếch từ trên xuống
 
-        FLOOR_Y: -1.70,
-        DISC_RADIUS: 3.05,
-        TEXT_RADIUS: 2.52,
-        TEXT_HEIGHT: 0.42,
-        ROSE_RADIUS: 1.98,
+        FLOOR_Y: -1.72,
+        DISC_RADIUS: 3.18,
+        ROSE_RADIUS: 1.94,
         N_ROSES: 9,
 
-        HEART_CY: 0.90,
-        HEART_SCALE: 1.90,
+        TEXT_RADIUS_BOT: 2.78,
+        TEXT_RADIUS_TOP: 2.66,
+        TEXT_Y_BOT: -1.64,
+        TEXT_Y_TOP: -1.06,
+        TEXT_SPAN_RAD: 1.92,
+
+        HEART_CY: 0.88,
+        HEART_SCALE: 1.98,
 
         HEART_GROW_END: 3.2,
-        RIBBON_START: 3.05,
-        RIBBON_DUR: 1.75,
-        ROSES_START: 4.45,
-        ROSE_STAGGER: 0.17,
-        ROSE_GROW_DUR: 0.95,
-        TEXT_START: 5.15,
-        TEXT_DUR: 1.4,
-        GROW_TOTAL: 6.65,
+        RIBBON_START: 2.95,
+        RIBBON_DUR: 1.85,
+        ROSES_START: 4.15,
+        ROSE_STAGGER: 0.16,
+        ROSE_GROW_DUR: 1.05,
+        TEXT_START: 5.05,
+        TEXT_DUR: 1.45,
+        GROW_TOTAL: 6.75,
 
-        SPIN_DUR: 5.8,
-        SWAY_DUR: 8.4,
+        SPIN_DUR: 6.0,
+        SWAY_DUR: 8.6,
         SWAY_AMP: 0.30
       };
 
-      // Bộ sinh số ngẫu nhiên có seed để bố cục giống nhau mỗi lần mở
-      function createRng(seed) {
-        let s = seed >>> 0;
-        return () => {
-          s = (s + 0x6d2b79f5) >>> 0;
-          let t = Math.imul(s ^ (s >>> 15), 1 | s);
-          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-      }
-
-      const rng = createRng(42026);
-      const randRange = (a, b) => a + (b - a) * rng();
-      const randInt = (a, b) => Math.floor(randRange(a, b));
-      const pick = (arr) => arr[Math.floor(rng() * arr.length)];
-      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-      const easeInOut = (u) => {
-        u = clamp(u, 0, 1);
-        return u * u * (3 - 2 * u);
-      };
-      const easeOutCubic = (u) => {
-        u = clamp(u, 0, 1);
-        return 1 - (1 - u) * (1 - u) * (1 - u);
-      };
-
-      function weightedPickIndex(probs) {
-        const r = rng();
-        let acc = 0;
-        for (let i = 0; i < probs.length; i++) {
-          acc += probs[i];
-          if (r <= acc) return i;
-        }
-        return probs.length - 1;
-      }
-
-      // Kiểm tra endian để đóng gói màu RGBA vào Uint32Array chuẩn
-      const isLittleEndian = (() => {
-        const buf = new ArrayBuffer(4);
-        new Uint32Array(buf)[0] = 0x0a0b0c0d;
-        return new Uint8Array(buf)[0] === 0x0d;
-      })();
-
-      const packRGBA = isLittleEndian
-        ? (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r
-        : (r, g, b) => (r << 24) | (g << 16) | (b << 8) | 255;
-
-      // ===================== DOM & CANVAS =====================
+      // ===================== DOM & ÂM THANH =====================
       const canvas = document.getElementById("sceneCanvas");
-      const ctx = canvas.getContext("2d", { alpha: false });
       const introOverlay = document.getElementById("introOverlay");
       const openGiftBtn = document.getElementById("openGiftBtn");
       const controls = document.getElementById("controls");
@@ -414,10 +368,8 @@
       const fullBtn = document.getElementById("fullBtn");
       const audioToast = document.getElementById("audioToast");
       const bgMusic = document.getElementById("bgMusic");
-
       bgMusic.volume = CONFIG.MUSIC_VOLUME;
 
-      // Ẩn nút toàn màn hình nếu trình duyệt không hỗ trợ (vd: iPhone Safari)
       if (!document.documentElement.requestFullscreen) {
         fullBtn.style.display = "none";
       }
@@ -427,582 +379,1350 @@
         audioToast.textContent = msg;
         audioToast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => audioToast.classList.remove("show"), 3200);
+        toastTimer = setTimeout(() => audioToast.classList.remove("show"), 3400);
       }
 
-      // Bộ đệm pixel cho renderer Z-buffer
-      let cw = 760;
-      let ch = 760;
-      let scaleFactor = 1;
-      let centerX = 380;
-      let centerY = 370;
-      let fov = CONFIG.FOV;
-      let imgData = null;
-      let buf32 = null;
-      let zbuf = null;
+      // ===================== KHỞI TẠO WEBGL =====================
+      const glOpts = { antialias: true, alpha: false, powerPreference: "high-performance" };
+      const gl = canvas.getContext("webgl", glOpts) || canvas.getContext("experimental-webgl", glOpts);
+      if (!gl) {
+        showToast("Trình duyệt không hỗ trợ WebGL");
+        return;
+      }
 
-      // Sao nền (tọa độ chuẩn hóa [0..1] để luôn phủ kín mọi màn hình)
-      const N_STARS = 290;
-      const starU = new Float32Array(N_STARS);
-      const starV = new Float32Array(N_STARS);
-      const starSize = new Uint8Array(N_STARS);
-      const starPhase = new Float32Array(N_STARS);
-      const starSpeed = new Float32Array(N_STARS);
-      const starR = new Uint8Array(N_STARS);
-      const starG = new Uint8Array(N_STARS);
-      const starB = new Uint8Array(N_STARS);
+      const maxPointSize = Math.min(gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 32, 48);
 
-      function buildStars() {
+      // Helper sinh số ngẫu nhiên có seed để bố cục cố định đẹp
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rng = createRng(20261225);
+      const rand = (a, b) => a + (b - a) * rng();
+      const randNorm = () => {
+        const u = Math.max(1e-6, rng());
+        const v = rng();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(6.2831853 * v);
+      };
+      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOut = (u) => {
+        u = clamp(u, 0, 1);
+        return u * u * (3 - 2 * u);
+      };
+
+      // ===================== MA TRẬN 4×4 (COLUMN-MAJOR) =====================
+      function matIdentity() {
+        return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+      }
+      function mulMat4(a, b) {
+        const out = new Float32Array(16);
+        for (let c = 0; c < 4; c++) {
+          for (let r = 0; r < 4; r++) {
+            out[c * 4 + r] =
+              a[0 * 4 + r] * b[c * 4 + 0] +
+              a[1 * 4 + r] * b[c * 4 + 1] +
+              a[2 * 4 + r] * b[c * 4 + 2] +
+              a[3 * 4 + r] * b[c * 4 + 3];
+          }
+        }
+        return out;
+      }
+      function matPerspective(fovY, aspect, near, far) {
+        const f = 1.0 / Math.tan(fovY * 0.5);
+        const nf = 1.0 / (near - far);
+        return new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) * nf, -1,
+          0, 0, 2 * far * near * nf, 0
+        ]);
+      }
+      function matTranslate(x, y, z) {
+        return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]);
+      }
+      function matRotateX(a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+      }
+      function matRotateY(a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
+      }
+
+      // ===================== SHADER HELPERS =====================
+      const FP_PREC = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
+        precision mediump float;
+        #endif
+      `;
+
+      function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          console.error("Shader error:", gl.getShaderInfoLog(sh));
+          return null;
+        }
+        return sh;
+      }
+
+      function createProgram(vsSrc, fsSrc, attrNames, uniNames) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+        const p = gl.createProgram();
+        gl.attachShader(p, vs);
+        gl.attachShader(p, fs);
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          console.error("Link error:", gl.getProgramInfoLog(p));
+          return null;
+        }
+        const a = {};
+        for (const n of attrNames) a[n] = gl.getAttribLocation(p, n);
+        const u = {};
+        for (const n of uniNames) u[n] = gl.getUniformLocation(p, n);
+        return { prog: p, a, u };
+      }
+
+      const activeAttrLocs = new Set();
+      function useProg(obj) {
+        for (const loc of activeAttrLocs) {
+          gl.disableVertexAttribArray(loc);
+        }
+        activeAttrLocs.clear();
+        gl.useProgram(obj.prog);
+      }
+      function bindAttr(loc, buf, size, type = gl.FLOAT) {
+        if (loc < 0) return;
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, type, false, 0, 0);
+        activeAttrLocs.add(loc);
+      }
+      function makeBuffer(arr, target = gl.ARRAY_BUFFER) {
+        const b = gl.createBuffer();
+        gl.bindBuffer(target, b);
+        gl.bufferData(target, arr, gl.STATIC_DRAW);
+        return b;
+      }
+
+      // ===================== SHADER 0: NỀN VŨ TRỤ + QUẦNG HỒNG DỊU =====================
+      const bgProg = createProgram(
+        `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.999, 1.0);
+        }
+        `,
+        `${FP_PREC}
+        varying vec2 vUv;
+        uniform float uAspect;
+        uniform float uGlow;
+        void main() {
+          vec2 d = vUv - vec2(0.5, 0.56);
+          d.x *= min(uAspect, 1.35);
+          float r = length(d);
+          vec3 base = mix(vec3(0.085, 0.025, 0.068), vec3(0.015, 0.006, 0.018), smoothstep(0.0, 0.58, r));
+          base = mix(base, vec3(0.0, 0.0, 0.0), smoothstep(0.45, 0.95, r));
+          vec3 heartHalo = vec3(0.16, 0.035, 0.095) * exp(-r * r * 9.0) * uGlow;
+          gl_FragColor = vec4(base + heartHalo, 1.0);
+        }
+        `,
+        ["aPos"],
+        ["uAspect", "uGlow"]
+      );
+
+      // ===================== SHADER 1: SAO NỀN CÓ TIA LẤP LÁNH =====================
+      const starProg = createProgram(
+        `
+        precision highp float;
+        attribute vec2 aNdc;
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aPhase;
+        attribute float aSpeed;
+        uniform float uTime;
+        uniform float uDpr;
+        uniform float uMaxPt;
+        varying vec3 vColor;
+        varying float vTw;
+        void main() {
+          float tw = 0.40 + 0.60 * (0.5 + 0.5 * sin(uTime * aSpeed + aPhase));
+          vTw = tw;
+          vColor = aColor * (0.45 + 0.65 * tw);
+          gl_Position = vec4(aNdc, 0.98, 1.0);
+          gl_PointSize = clamp(aSize * uDpr * (0.85 + 0.25 * tw), 1.0, uMaxPt);
+        }
+        `,
+        `${FP_PREC}
+        varying vec3 vColor;
+        varying float vTw;
+        void main() {
+          vec2 p = gl_PointCoord - 0.5;
+          float d = length(p);
+          if (d > 0.5) discard;
+          float core = smoothstep(0.5, 0.08, d);
+          float crossRay = max(0.0, 1.0 - abs(p.x) * 14.0) * max(0.0, 1.0 - abs(p.y) * 2.4)
+                         + max(0.0, 1.0 - abs(p.y) * 14.0) * max(0.0, 1.0 - abs(p.x) * 2.4);
+          float a = core * 0.92 + crossRay * 0.35 * vTw;
+          gl_FragColor = vec4(vColor * a, a);
+        }
+        `,
+        ["aNdc", "aColor", "aSize", "aPhase", "aSpeed"],
+        ["uTime", "uDpr", "uMaxPt"]
+      );
+
+      // ===================== SHADER 2: ĐĨA NỀN MỜ + ÁNH HỒNG TRÁI TIM =====================
+      const discFloorProg = createProgram(
+        `
+        precision highp float;
+        attribute vec3 aPos;
+        attribute vec2 aLocal;
+        uniform mat4 uVP;
+        uniform mat4 uModel;
+        varying vec2 vLocal;
+        varying float vY;
+        void main() {
+          vLocal = aLocal;
+          vY = aPos.y;
+          gl_Position = uVP * uModel * vec4(aPos, 1.0);
+        }
+        `,
+        `${FP_PREC}
+        varying vec2 vLocal;
+        varying float vY;
+        uniform float uFloorY;
+        uniform float uRadius;
+        uniform float uHeartGlow;
+        void main() {
+          float r = length(vLocal) / uRadius;
+          if (vY < uFloorY - 0.005) {
+            // Viền cạnh vát dưới mặt đĩa
+            float bevel = smoothstep(uFloorY - 0.13, uFloorY, vY);
+            vec3 rimCol = mix(vec3(0.07, 0.04, 0.09), vec3(0.28, 0.19, 0.28), bevel);
+            gl_FragColor = vec4(rimCol, 0.92);
+            return;
+          }
+          // Mặt đĩa nhung xám-tím dịu, nhận quầng hồng từ trái tim phía trên
+          vec3 outerC = vec3(0.11, 0.08, 0.13);
+          vec3 midC = vec3(0.24, 0.19, 0.26);
+          vec3 col = mix(midC, outerC, smoothstep(0.12, 1.0, r));
+          float ring = smoothstep(0.025, 0.0, abs(r - 0.965)) * 0.24 + smoothstep(0.018, 0.0, abs(r - 0.72)) * 0.07;
+          vec3 pinkPool = vec3(0.36, 0.12, 0.24) * exp(-r * r * 3.1) * uHeartGlow;
+          col += pinkPool + vec3(0.66, 0.56, 0.68) * ring;
+          float alpha = mix(0.84, 0.90, smoothstep(0.0, 1.0, r));
+          gl_FragColor = vec4(col, alpha);
+        }
+        `,
+        ["aPos", "aLocal"],
+        ["uVP", "uModel", "uFloorY", "uRadius", "uHeartGlow"]
+      );
+
+      // ===================== SHADER 3: HOA HỒNG 3D MƯỢT ĐỔ BÓNG TỪNG PIXEL =====================
+      const roseProg = createProgram(
+        `
+        precision highp float;
+        attribute vec3 aPos;
+        attribute vec3 aNormal;
+        attribute vec3 aColor;
+        attribute vec3 aPivot;
+        attribute vec3 aMeta; // x: roseId, y: part (0 stem, 1 leaf, 2 calyx/sepal, 3 petal), z: localT
+        uniform mat4 uVP;
+        uniform mat4 uModel;
+        uniform float uElapsed;
+        uniform float uRosesStart;
+        uniform float uRoseStagger;
+        uniform float uRoseGrowDur;
+        uniform float uFloorY;
+        varying vec3 vNormal;
+        varying vec3 vColor;
+        varying vec3 vWorldPos;
+        varying float vPart;
+        varying float vReveal;
+        varying float vSpark;
+        void main() {
+          float p = (uElapsed - uRosesStart - aMeta.x * uRoseStagger) / uRoseGrowDur;
+          p = clamp(p, 0.0, 1.0);
+          float part = aMeta.y;
+          vec3 local = aPos;
+          float reveal = 1.0;
+
+          if (part < 0.5) {
+            // Thân hoa mọc từ đĩa lên
+            float sp = smoothstep(0.0, 0.48, p);
+            float hRatio = clamp((aPos.y - uFloorY) / max(0.01, aPivot.y - uFloorY), 0.0, 1.0);
+            local.y = mix(uFloorY, aPos.y, sp);
+            local.xz = mix(aPivot.xz, aPos.xz, mix(0.25, 1.0, sp));
+            reveal = smoothstep(hRatio - 0.14, hRatio + 0.02, sp + 0.05);
+          } else if (part < 1.5) {
+            // Cụm lá kép xòe ra từ nốt thân
+            float lp = smoothstep(0.28, 0.72, p);
+            local = mix(aPivot, aPos, lp);
+            reveal = smoothstep(0.0, 0.25, lp);
+          } else if (part < 2.5) {
+            // Đài hoa và lá đài mở dưới bông
+            float cp = smoothstep(0.45, 0.76, p);
+            local = mix(aPivot, aPos, cp);
+            reveal = smoothstep(0.0, 0.25, cp);
+          } else {
+            // Cánh hoa nở bung xoắn dần từ nụ
+            float bp = smoothstep(0.48, 1.0, p);
+            float radial = mix(0.18, 1.0, bp);
+            float vert = mix(0.42, 1.0, bp);
+            vec3 d = aPos - aPivot;
+            local = aPivot + vec3(d.x * radial, d.y * vert, d.z * radial);
+            reveal = smoothstep(0.0, 0.18, bp);
+          }
+
+          vec4 wp = uModel * vec4(local, 1.0);
+          vWorldPos = wp.xyz;
+          vNormal = normalize(mat3(uModel) * aNormal);
+          vColor = aColor;
+          vPart = part;
+          vReveal = reveal;
+          vSpark = aMeta.z;
+          gl_Position = uVP * wp;
+        }
+        `,
+        `${FP_PREC}
+        uniform vec3 uCamPos;
+        uniform float uTime;
+        varying vec3 vNormal;
+        varying vec3 vColor;
+        varying vec3 vWorldPos;
+        varying float vPart;
+        varying float vReveal;
+        varying float vSpark;
+        void main() {
+          if (vReveal < 0.04) discard;
+          vec3 N = normalize(vNormal);
+          vec3 V = normalize(uCamPos - vWorldPos);
+          if (dot(N, V) < 0.0) N = -N;
+
+          vec3 L1 = normalize(vec3(-0.38, 0.72, 0.58));
+          vec3 L2 = normalize(vec3(0.55, 0.18, -0.81));
+          vec3 H1 = normalize(L1 + V);
+
+          // Đổ bóng nhung mềm (half-Lambert + subsurface wrap)
+          float diff1 = max(dot(N, L1), 0.0);
+          float wrap1 = max((dot(N, L1) + 0.45) / 1.45, 0.0);
+          float diff2 = max(dot(N, L2), 0.0);
+          float ndv = max(dot(N, V), 0.0);
+          float fres = pow(max(1.0 - ndv, 0.0), 2.4);
+
+          vec3 lit;
+          if (vPart > 2.5) {
+            // Cánh hoa hồng nhung: lõi tối sâu, viền bắt sáng mượt như lụa
+            float spec = pow(max(dot(N, H1), 0.0), 22.0) * 0.22;
+            vec3 sheenTint = mix(vColor, vec3(1.0, 0.80, 0.90), 0.55);
+            lit = vColor * (0.34 + 0.52 * wrap1 + 0.20 * diff2)
+                + sheenTint * fres * 0.46
+                + vec3(1.0, 0.88, 0.94) * spec;
+            // Ánh nhũ siêu nhỏ lấp lánh nhẹ trên cánh hoa
+            float glint = sin(vWorldPos.x * 28.0 + uTime * 2.2) * cos(vWorldPos.z * 28.0 - uTime * 1.9);
+            lit += vec3(0.24, 0.12, 0.18) * pow(max(glint, 0.0), 10.0) * (0.4 + 0.6 * vSpark);
+          } else {
+            // Thân, đài & lá xanh bóng nhẹ
+            float spec = pow(max(dot(N, H1), 0.0), 28.0) * 0.24;
+            lit = vColor * (0.36 + 0.62 * diff1 + 0.18 * diff2)
+                + vec3(0.45, 0.78, 0.48) * fres * 0.24
+                + vec3(0.75, 0.95, 0.78) * spec;
+          }
+
+          gl_FragColor = vec4(clamp(lit, 0.0, 1.0), vReveal);
+        }
+        `,
+        ["aPos", "aNormal", "aColor", "aPivot", "aMeta"],
+        ["uVP", "uModel", "uElapsed", "uRosesStart", "uRoseStagger", "uRoseGrowDur", "uFloorY", "uCamPos", "uTime"]
+      );
+
+      // ===================== SHADER 4: HẠT 3D (TIM, RUY-BĂNG VÀNG, ĐĨA, SƯƠNG HOA, BỤI SAO) =====================
+      const particleProg = createProgram(
+        `
+        precision highp float;
+        attribute vec3 aPos;
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aPhase;
+        attribute float aOrder; // dùng cho reveal (grow tim, vẽ ruy-băng, nở sương)
+        attribute float aKind;  // 0 heart, 1 ribbon, 2 disc, 3 roseDew, 4 dust, 5 textSpark
+        uniform mat4 uVP;
+        uniform mat4 uModel;
+        uniform float uTime;
+        uniform float uElapsed;
+        uniform float uScalePx;
+        uniform float uMaxPt;
+        uniform float uHeartGrow;
+        uniform float uHeartCy;
+        uniform float uHeartPulse;
+        uniform float uRibbonProg;
+        uniform float uRosesStart;
+        uniform float uRoseStagger;
+        uniform float uTextAlpha;
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vKind;
+        void main() {
+          vec3 p = aPos;
+          vec3 col = aColor;
+          float alpha = 1.0;
+          float sz = aSize;
+
+          if (aKind < 0.5) {
+            // Trái tim 3D rỗng tâm: mọc từ đáy lên + nhịp đập nhẹ + lấp lánh
+            if (aOrder > uHeartGrow) {
+              gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+              gl_PointSize = 0.0;
+              return;
+            }
+            vec3 d = p - vec3(0.0, uHeartCy, 0.0);
+            p = vec3(0.0, uHeartCy, 0.0) + d * uHeartPulse;
+            float tw = 0.84 + 0.20 * sin(uTime * 3.1 + aPhase);
+            col *= tw;
+            // Làm sáng viền đang mọc lên
+            if (uHeartGrow < 0.999) {
+              float edge = smoothstep(0.075, 0.0, uHeartGrow - aOrder);
+              col = mix(col, vec3(1.0, 0.92, 0.97), edge * 0.72);
+              sz *= (1.0 + edge * 0.45);
+            }
+            // Ánh quét lung linh nhẹ theo góc xoay
+            vec4 wp = uModel * vec4(p, 1.0);
+            float sweep = smoothstep(0.65, 1.0, sin(wp.x * 1.4 - uTime * 1.2 + aPhase * 0.15));
+            col += vec3(0.14, 0.08, 0.12) * sweep;
+            float zDepth = clamp((wp.z + 2.4) / 4.8, 0.0, 1.0);
+            col *= mix(0.68, 1.08, zDepth);
+            vec4 cp = uVP * wp;
+            gl_Position = cp;
+            gl_PointSize = clamp(sz * uScalePx * (9.2 / max(cp.w, 1.0)), 1.0, uMaxPt);
+            vColor = clamp(col, 0.0, 1.0);
+            vAlpha = alpha;
+            vKind = aKind;
+            return;
+          } else if (aKind < 1.5) {
+            // Dải ruy-băng vàng đôi uốn lượn vẽ quanh trái tim
+            if (aOrder > uRibbonProg) {
+              gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+              gl_PointSize = 0.0;
+              return;
+            }
+            float wave = 0.055 * sin(aPhase * 2.0 - uTime * 2.6);
+            p.y += wave;
+            float head = (uRibbonProg < 0.999) ? smoothstep(0.065, 0.0, uRibbonProg - aOrder) : 0.0;
+            float tw = 0.80 + 0.28 * sin(uTime * 3.8 + aPhase * 3.0);
+            col = col * tw + vec3(0.35, 0.30, 0.12) * head;
+            sz *= (1.0 + head * 0.65);
+            alpha = 0.90;
+          } else if (aKind < 2.5) {
+            // Hạt lấp lánh trên đĩa tròn
+            float tw = 0.72 + 0.34 * sin(uTime * 2.4 + aPhase);
+            col *= tw;
+            alpha = 0.92;
+          } else if (aKind < 3.5) {
+            // Hạt sương lấp lánh quanh viền cánh hoa hồng
+            float rp = clamp((uElapsed - uRosesStart - aOrder * uRoseStagger - 0.55) / 0.55, 0.0, 1.0);
+            if (rp <= 0.01) {
+              gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+              gl_PointSize = 0.0;
+              return;
+            }
+            float tw = 0.35 + 0.65 * pow(max(0.5 + 0.5 * sin(uTime * 3.5 + aPhase), 0.0), 2.0);
+            alpha = rp * tw * 0.92;
+            sz *= (0.75 + 0.55 * tw);
+          } else if (aKind < 4.5) {
+            // Bụi sao bokeh hồng/vàng trôi ngược lên chậm rãi
+            float cycle = fract(aOrder + uTime * 0.045);
+            p.y = mix(-1.65, 3.35, cycle);
+            p.x += sin(uTime * 0.55 + aPhase) * 0.18;
+            p.z += cos(uTime * 0.48 + aPhase * 1.3) * 0.18;
+            float env = sin(cycle * 3.14159265);
+            float tw = 0.55 + 0.45 * sin(uTime * 3.2 + aPhase);
+            alpha = env * tw * 0.78 * smoothstep(0.0, 1.8, uElapsed);
+            sz *= (0.75 + 0.4 * tw);
+          } else {
+            // Bụi lấp lánh nhẹ trên viền chữ I Love You
+            if (uTextAlpha <= 0.02) {
+              gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+              gl_PointSize = 0.0;
+              return;
+            }
+            vec4 wpT = uModel * vec4(p, 1.0);
+            float frontF = clamp((wpT.z / 2.75 + 1.0) * 0.5, 0.0, 1.0);
+            float tw = pow(max(0.5 + 0.5 * sin(uTime * 4.2 + aPhase), 0.0), 3.0);
+            alpha = uTextAlpha * mix(0.12, 0.92, frontF) * tw;
+            sz *= (0.7 + 0.7 * tw);
+          }
+
+          vec4 wp = uModel * vec4(p, 1.0);
+          vec4 cp = uVP * wp;
+          gl_Position = cp;
+          gl_PointSize = clamp(sz * uScalePx * (9.2 / max(cp.w, 1.0)), 1.0, uMaxPt);
+          vColor = clamp(col, 0.0, 1.0);
+          vAlpha = alpha;
+          vKind = aKind;
+        }
+        `,
+        `${FP_PREC}
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vKind;
+        void main() {
+          vec2 p = gl_PointCoord - 0.5;
+          if (vKind < 0.5 || (vKind > 1.5 && vKind < 2.5)) {
+            // Hạt tim & đĩa: ô vuông tinh thể bo nhẹ rất sắc nét giữ đúng chất video
+            float d = max(abs(p.x), abs(p.y));
+            float r = length(p);
+            float m = 1.0 - smoothstep(0.36, 0.50, mix(d, r, 0.35));
+            if (m < 0.04) discard;
+            float hi = smoothstep(0.45, 0.0, r) * 0.16;
+            gl_FragColor = vec4(vColor + hi, vAlpha * m);
+          } else {
+            // Ruy-băng vàng, sương hoa, bụi sao: ánh sao tròn phát sáng mềm
+            float r = length(p);
+            if (r > 0.5) discard;
+            float glow = pow(max(1.0 - r * 2.0, 0.0), 1.65);
+            float core = smoothstep(0.24, 0.0, r) * 0.65;
+            gl_FragColor = vec4(vColor * (glow + core), vAlpha * glow);
+          }
+        }
+        `,
+        ["aPos", "aColor", "aSize", "aPhase", "aOrder", "aKind"],
+        ["uVP", "uModel", "uTime", "uElapsed", "uScalePx", "uMaxPt", "uHeartGrow", "uHeartCy", "uHeartPulse", "uRibbonProg", "uRosesStart", "uRoseStagger", "uTextAlpha"]
+      );
+
+      // ===================== SHADER 5: CHỮ CONG "I Love You" ĐỘ PHÂN GIẢI CAO =====================
+      const textProg = createProgram(
+        `
+        precision highp float;
+        attribute vec3 aPos;
+        attribute vec3 aNormal;
+        attribute vec2 aUv;
+        uniform mat4 uVP;
+        uniform mat4 uModel;
+        varying vec2 vUv;
+        varying vec3 vWorldNormal;
+        varying float vWorldZ;
+        void main() {
+          vUv = aUv;
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWorldNormal = normalize(mat3(uModel) * aNormal);
+          vWorldZ = wp.z;
+          gl_Position = uVP * wp;
+        }
+        `,
+        `${FP_PREC}
+        uniform sampler2D uTex;
+        uniform float uAlpha;
+        uniform float uTime;
+        uniform float uRadius;
+        varying vec2 vUv;
+        varying vec3 vWorldNormal;
+        varying float vWorldZ;
+        void main() {
+          vec4 tex = texture2D(uTex, vUv);
+          if (tex.a < 0.02) discard;
+
+          // Làm rõ mặt trước hướng về người xem, làm mờ dịu phần cong ra phía sau
+          float frontFacing = clamp((vWorldNormal.z + 0.18) / 1.18, 0.0, 1.0);
+          float depthFade = clamp((vWorldZ / uRadius + 1.0) * 0.5, 0.0, 1.0);
+          float vis = mix(0.20, 1.0, frontFacing * 0.72 + depthFade * 0.28);
+
+          // Ánh lụa kim tuyến chạy ngang nhẹ qua dòng chữ I Love You
+          float sheenPos = fract(uTime * 0.16);
+          float sheen = exp(-pow((vUv.x - sheenPos) * 7.0, 2.0)) * 0.34 * frontFacing;
+          vec3 col = tex.rgb * mix(0.68, 1.06, frontFacing) + vec3(1.0, 0.90, 0.96) * sheen;
+
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), tex.a * uAlpha * vis);
+        }
+        `,
+        ["aPos", "aNormal", "aUv"],
+        ["uVP", "uModel", "uTex", "uAlpha", "uTime", "uRadius"]
+      );
+
+      // ===================== TẠO DỮ LIỆU CÁC ĐỐI TƯỢNG 3D =====================
+
+      // 0) Fullscreen quad
+      const bgQuadBuf = makeBuffer(new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]));
+
+      // 1) Starfield (650 stars evenly distributed in NDC)
+      const N_STARS = 650;
+      const starData = (() => {
+        const ndc = new Float32Array(N_STARS * 2);
+        const col = new Float32Array(N_STARS * 3);
+        const sz = new Float32Array(N_STARS);
+        const ph = new Float32Array(N_STARS);
+        const sp = new Float32Array(N_STARS);
         const pal = [
-          [255, 255, 255],
-          [222, 226, 248],
-          [178, 182, 210],
-          [138, 142, 170],
-          [242, 215, 232]
+          [1.0, 1.0, 1.0],
+          [0.86, 0.89, 1.0],
+          [0.98, 0.86, 0.94],
+          [1.0, 0.95, 0.84],
+          [0.74, 0.76, 0.92]
         ];
-        const sizes = [1, 1, 1, 2, 2, 2, 3];
         for (let i = 0; i < N_STARS; i++) {
-          starU[i] = rng();
-          starV[i] = rng();
-          starSize[i] = pick(sizes);
-          starPhase[i] = randRange(0, Math.PI * 2);
-          starSpeed[i] = randRange(0.95, 3.15);
-          const c = pick(pal);
-          starR[i] = c[0];
-          starG[i] = c[1];
-          starB[i] = c[2];
+          ndc[i * 2] = rand(-1, 1);
+          ndc[i * 2 + 1] = rand(-1, 1);
+          const c = pal[Math.floor(rng() * pal.length)];
+          col[i * 3] = c[0];
+          col[i * 3 + 1] = c[1];
+          col[i * 3 + 2] = c[2];
+          const big = rng() < 0.14;
+          sz[i] = big ? rand(3.2, 5.2) : rand(1.3, 2.7);
+          ph[i] = rand(0, 6.28318);
+          sp[i] = rand(0.9, 3.2);
         }
-      }
+        return {
+          ndc: makeBuffer(ndc),
+          col: makeBuffer(col),
+          sz: makeBuffer(sz),
+          ph: makeBuffer(ph),
+          sp: makeBuffer(sp),
+          count: N_STARS
+        };
+      })();
 
-      function resizeCanvas() {
-        const vw = Math.max(320, window.innerWidth || 760);
-        const vh = Math.max(320, window.innerHeight || 760);
-        const aspect = vw / vh;
-        // Giữ độ phân giải nội bộ tối ưu (~760–920px cạnh dài) để vừa nét vừa mượt 60 FPS
-        const maxSide = 860;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-        let tw = Math.round(vw * dpr);
-        let th = Math.round(vh * dpr);
-        if (Math.max(tw, th) > maxSide) {
-          if (aspect >= 1) {
-            tw = maxSide;
-            th = Math.round(maxSide / aspect);
-          } else {
-            th = maxSide;
-            tw = Math.round(maxSide * aspect);
-          }
+      // 2) Floor disc mesh + beveled edge skirt
+      const floorMesh = (() => {
+        const seg = 96;
+        const pos = [];
+        const loc = [];
+        const yTop = CONFIG.FLOOR_Y;
+        const yBot = CONFIG.FLOOR_Y - 0.13;
+        const R = CONFIG.DISC_RADIUS + 0.03;
+
+        for (let i = 0; i < seg; i++) {
+          const a0 = (i / seg) * Math.PI * 2;
+          const a1 = ((i + 1) / seg) * Math.PI * 2;
+          const x0 = Math.cos(a0) * R, z0 = Math.sin(a0) * R;
+          const x1 = Math.cos(a1) * R, z1 = Math.sin(a1) * R;
+          // Mặt đĩa trên
+          pos.push(0, yTop, 0, x0, yTop, z0, x1, yTop, z1);
+          loc.push(0, 0, x0, z0, x1, z1);
+          // Viền cạnh vát
+          pos.push(x0, yTop, z0, x0 * 0.985, yBot, z0 * 0.985, x1 * 0.985, yBot, z1 * 0.985);
+          loc.push(x0, z0, x0, z0, x1, z1);
+          pos.push(x0, yTop, z0, x1 * 0.985, yBot, z1 * 0.985, x1, yTop, z1);
+          loc.push(x0, z0, x1, z1, x1, z1);
         }
-        cw = Math.max(280, tw);
-        ch = Math.max(280, th);
-        canvas.width = cw;
-        canvas.height = ch;
+        return {
+          pos: makeBuffer(new Float32Array(pos)),
+          loc: makeBuffer(new Float32Array(loc)),
+          count: pos.length / 3
+        };
+      })();
 
-        // Tự co giãn FOV để đĩa và trái tim nằm gọn cả trên điện thoại dọc lẫn máy tính
-        const minSide = Math.min(cw, ch);
-        scaleFactor = aspect < 0.78 ? (cw / 680) : (minSide / CONFIG.BASE_DIM);
-        fov = CONFIG.FOV * scaleFactor;
-        centerX = cw * 0.5;
-        centerY = ch * (aspect < 0.78 ? 0.47 : 0.495);
+      // 3) 9 Bông hoa hồng 3D tả thực (smooth shaded triangle mesh + sương viền)
+      const roseDewPos = [];
+      const roseDewCol = [];
+      const roseDewSz = [];
+      const roseDewPh = [];
+      const roseDewOrd = [];
 
-        imgData = ctx.createImageData(cw, ch);
-        buf32 = new Uint32Array(imgData.data.buffer);
-        zbuf = new Float32Array(cw * ch);
-      }
+      const roseMesh = (() => {
+        const verts = [];
+        const norms = [];
+        const cols = [];
+        const pivots = [];
+        const metas = [];
+        const indices = [];
 
-      // ===================== DỰNG ĐĨA TRÒN HẠT =====================
-      const DISC_FILL = 3850;
-      const DISC_RIM = 440;
-      const DISC_N = DISC_FILL + DISC_RIM;
-      const discX = new Float32Array(DISC_N);
-      const discY = new Float32Array(DISC_N);
-      const discZ = new Float32Array(DISC_N);
-      const discR = new Float32Array(DISC_N);
-      const discG = new Float32Array(DISC_N);
-      const discB = new Float32Array(DISC_N);
-      const discS = new Uint8Array(DISC_N);
+        function pushGridSurface(X, Y, Z, C, nu, nv, flip, piv, metaBase, localTGrid) {
+          const baseIdx = verts.length / 3;
+          const getP = (r, c) => [X[r * nu + c], Y[r * nu + c], Z[r * nu + c]];
 
-      function buildDisc() {
-        const sizeOpts = [2, 2, 2, 3];
-        for (let i = 0; i < DISC_N; i++) {
-          let r, th;
-          if (i < DISC_FILL) {
-            r = CONFIG.DISC_RADIUS * Math.sqrt(rng());
-            th = randRange(0, Math.PI * 2);
-          } else {
-            const j = i - DISC_FILL;
-            r = randRange(CONFIG.DISC_RADIUS - 0.045, CONFIG.DISC_RADIUS + 0.015);
-            th = (j / DISC_RIM) * Math.PI * 2 + randRange(-0.012, 0.012);
-          }
-          discX[i] = r * Math.cos(th);
-          discZ[i] = r * Math.sin(th);
-          discY[i] = CONFIG.FLOOR_Y + randRange(-0.016, 0.016);
+          for (let j = 0; j < nv; j++) {
+            for (let i = 0; i < nu; i++) {
+              const pL = getP(j, Math.max(0, i - 1));
+              const pR = getP(j, Math.min(nu - 1, i + 1));
+              const pD = getP(Math.max(0, j - 1), i);
+              const pU = getP(Math.min(nv - 1, j + 1), i);
+              const ux = pR[0] - pL[0], uy = pR[1] - pL[1], uz = pR[2] - pL[2];
+              const vx = pU[0] - pD[0], vy = pU[1] - pD[1], vz = pU[2] - pD[2];
+              let nx = uy * vz - uz * vy;
+              let ny = uz * vx - ux * vz;
+              let nz = ux * vy - uy * vx;
+              if (flip) { nx = -nx; ny = -ny; nz = -nz; }
+              const nl = Math.hypot(nx, ny, nz) || 1.0;
 
-          const glow = clamp(1 - Math.pow(r / CONFIG.DISC_RADIUS, 1.35), 0, 1);
-          const shade = randRange(0.56, 1.06);
-          discR[i] = clamp((134 + 54 * glow) * shade + randRange(-8, 12), 45, 232);
-          discG[i] = clamp((124 + 42 * glow) * shade + randRange(-8, 10), 42, 216);
-          discB[i] = clamp((140 + 48 * glow) * shade + randRange(-8, 12), 50, 236);
-          discS[i] = pick(sizeOpts);
-        }
-      }
-
-      // ===================== DỰNG TRÁI TIM 3D RỖNG TÂM =====================
-      const H_SHELL = 6200;
-      const H_RIM = 1150;
-      const H_CORE = 310;
-      const HEART_N = H_SHELL + H_RIM + H_CORE;
-      const heartX = new Float32Array(HEART_N);
-      const heartY = new Float32Array(HEART_N);
-      const heartZ = new Float32Array(HEART_N);
-      const heartHN = new Float32Array(HEART_N);
-      const heartR = new Float32Array(HEART_N);
-      const heartG = new Float32Array(HEART_N);
-      const heartB = new Float32Array(HEART_N);
-      const heartS = new Uint8Array(HEART_N);
-      const heartPhase = new Float32Array(HEART_N);
-
-      function sampleHeart2D(t) {
-        const s = Math.sin(t);
-        const hx = 16 * s * s * s;
-        const hy =
-          13 * Math.cos(t) -
-          5 * Math.cos(2 * t) -
-          2 * Math.cos(3 * t) -
-          Math.cos(4 * t) +
-          2.5;
-        return [hx / 16, hy / 16];
-      }
-
-      function buildHeart() {
-        const palette = [
-          [255, 168, 206],
-          [242, 138, 188],
-          [224, 96, 152],
-          [196, 114, 158],
-          [255, 214, 234],
-          [162, 82, 124],
-          [122, 62, 95],
-          [255, 240, 248]
-        ];
-        const probs = [0.24, 0.19, 0.14, 0.14, 0.12, 0.08, 0.05, 0.04];
-        const sizeOpts = [2, 2, 2, 3];
-
-        let yMin = Infinity;
-        let yMax = -Infinity;
-
-        for (let i = 0; i < HEART_N; i++) {
-          const t = randRange(0, Math.PI * 2);
-          const [hx, hy] = sampleHeart2D(t);
-          let rr, zz;
-
-          if (i < H_SHELL) {
-            rr = rng() < 0.74
-              ? 0.70 + 0.30 * Math.pow(rng(), 0.55)
-              : 0.35 + 0.65 * Math.pow(rng(), 0.45);
-            const sign = rng() < 0.5 ? -1 : 1;
-            const maxZ = 0.48 * Math.sqrt(clamp(1 - Math.pow(rr, 2.3), 0, 1));
-            zz = sign * maxZ * randRange(0.72, 1.0);
-          } else if (i < H_SHELL + H_RIM) {
-            rr = randRange(0.95, 1.02);
-            zz = randRange(-0.085, 0.085);
-          } else {
-            rr = randRange(0.08, 0.41);
-            const sign = rng() < 0.5 ? -1 : 1;
-            const maxZ = 0.42 * Math.sqrt(clamp(1 - rr * rr, 0, 1));
-            zz = sign * maxZ * randRange(0.2, 0.9);
+              const k = j * nu + i;
+              verts.push(X[k], Y[k], Z[k]);
+              norms.push(nx / nl, ny / nl, nz / nl);
+              cols.push(C[k * 3], C[k * 3 + 1], C[k * 3 + 2]);
+              pivots.push(piv[0], piv[1], piv[2]);
+              metas.push(metaBase[0], metaBase[1], localTGrid ? localTGrid[k] : metaBase[2]);
+            }
           }
 
-          const x = hx * rr * CONFIG.HEART_SCALE;
-          const y = hy * rr * CONFIG.HEART_SCALE + CONFIG.HEART_CY;
-          const z = zz * CONFIG.HEART_SCALE;
-
-          heartX[i] = x;
-          heartY[i] = y;
-          heartZ[i] = z;
-          if (y < yMin) yMin = y;
-          if (y > yMax) yMax = y;
-
-          const p = palette[weightedPickIndex(probs)];
-          const edgeBoost = 0.72 + 0.34 * clamp(rr, 0, 1);
-          heartR[i] = clamp(p[0] * edgeBoost, 0, 255);
-          heartG[i] = clamp(p[1] * edgeBoost, 0, 255);
-          heartB[i] = clamp(p[2] * edgeBoost, 0, 255);
-          heartS[i] = pick(sizeOpts);
-          heartPhase[i] = randRange(0, Math.PI * 2);
-        }
-
-        const span = Math.max(1e-5, yMax - yMin);
-        for (let i = 0; i < HEART_N; i++) {
-          heartHN[i] = (heartY[i] - yMin) / span;
-        }
-      }
-
-      // ===================== DỰNG DẢI RUY-BĂNG VÀNG =====================
-      const RIB_PER_STRAND = 780;
-      const RIB_N = RIB_PER_STRAND * 2;
-      const ribPhi = new Float32Array(RIB_N);
-      const ribStrand = new Uint8Array(RIB_N);
-      const ribJr = new Float32Array(RIB_N);
-      const ribJy = new Float32Array(RIB_N);
-      const ribOrder = new Float32Array(RIB_N);
-      const ribR = new Float32Array(RIB_N);
-      const ribG = new Float32Array(RIB_N);
-      const ribB = new Float32Array(RIB_N);
-      const ribS = new Uint8Array(RIB_N);
-
-      function buildRibbon() {
-        const pal = [
-          [255, 232, 128],
-          [255, 245, 185],
-          [238, 194, 78],
-          [198, 152, 48],
-          [165, 124, 38]
-        ];
-        const probs = [0.35, 0.20, 0.25, 0.13, 0.07];
-        const sizeOpts = [2, 2, 3];
-
-        let idx = 0;
-        for (let st = 0; st < 2; st++) {
-          for (let j = 0; j < RIB_PER_STRAND; j++) {
-            const phi = -Math.PI + (j / RIB_PER_STRAND) * Math.PI * 2;
-            ribPhi[idx] = phi;
-            ribStrand[idx] = st;
-            ribJr[idx] = randRange(-0.045, 0.045);
-            ribJy[idx] = randRange(-0.032, 0.032);
-            ribOrder[idx] = (phi + Math.PI) / (Math.PI * 2);
-            const c = pal[weightedPickIndex(probs)];
-            ribR[idx] = c[0];
-            ribG[idx] = c[1];
-            ribB[idx] = c[2];
-            ribS[idx] = pick(sizeOpts);
-            idx++;
+          for (let j = 0; j < nv - 1; j++) {
+            for (let i = 0; i < nu - 1; i++) {
+              const a = baseIdx + j * nu + i;
+              indices.push(a, a + 1, a + nu + 1, a, a + nu + 1, a + nu);
+            }
           }
         }
-      }
 
-      // ===================== DỰNG VÒNG 9 HOA HỒNG =====================
-      const roseXArr = [];
-      const roseYArr = [];
-      const roseZArr = [];
-      const roseRArr = [];
-      const roseGArr = [];
-      const roseBArr = [];
-      const roseSArr = [];
-      const roseIdArr = [];
-      const rosePartArr = [];
-      const roseProgArr = [];
+        function sampleGrad(stops, t) {
+          t = clamp(t, 0, 1);
+          const pos = [0.06, 0.36, 0.70, 1.0];
+          if (t <= pos[0]) return stops[0];
+          for (let s = 0; s < 3; s++) {
+            if (t <= pos[s + 1]) {
+              const f = (t - pos[s]) / (pos[s + 1] - pos[s]);
+              return [
+                lerp(stops[s][0], stops[s + 1][0], f),
+                lerp(stops[s][1], stops[s + 1][1], f),
+                lerp(stops[s][2], stops[s + 1][2], f)
+              ];
+            }
+          }
+          return stops[3];
+        }
 
-      function pushRosePoint(x, y, z, r, g, b, s, id, part, prog) {
-        roseXArr.push(x);
-        roseYArr.push(y);
-        roseZArr.push(z);
-        roseRArr.push(clamp(r, 0, 255));
-        roseGArr.push(clamp(g, 0, 255));
-        roseBArr.push(clamp(b, 0, 255));
-        roseSArr.push(s);
-        roseIdArr.push(id);
-        rosePartArr.push(part);
-        roseProgArr.push(prog);
-      }
-
-      function buildRoses() {
+        // Bảng màu hoa hồng nhung đỏ đậm & hồng phấn dịu
         const palettes = [
-          [
-            [255, 58, 102],
-            [220, 28, 72],
-            [168, 16, 48],
-            [112, 10, 34],
-            [255, 140, 168]
-          ],
-          [
-            [255, 122, 162],
-            [228, 74, 122],
-            [176, 44, 86],
-            [120, 26, 58],
-            [255, 188, 212]
-          ]
-        ];
-        const petalSizes = [2, 3, 3];
-
-        for (let i = 0; i < CONFIG.N_ROSES; i++) {
-          const ang = 0.36 + (i * Math.PI * 2) / CONFIG.N_ROSES + randRange(-0.07, 0.07);
-          const rr = CONFIG.ROSE_RADIUS + randRange(-0.10, 0.12);
-          const bx = rr * Math.cos(ang);
-          const bz = rr * Math.sin(ang);
-          const stemH = randRange(0.62, 0.94);
-          const bend = randRange(0.05, 0.11);
-          const dirX = Math.cos(ang);
-          const dirZ = Math.sin(ang);
-          const tanX = -dirZ;
-          const tanZ = dirX;
-
-          // Thân hoa (part = 0)
-          const nStem = 46;
-          for (let k = 0; k < nStem; k++) {
-            const u = k / (nStem - 1);
-            const sx = bx + dirX * bend * Math.pow(u, 1.6) + randRange(-0.015, 0.015);
-            const sz = bz + dirZ * bend * Math.pow(u, 1.6) + randRange(-0.015, 0.015);
-            const sy = CONFIG.FLOOR_Y + u * stemH;
-            pushRosePoint(
-              sx, sy, sz,
-              randRange(32, 62), randRange(95, 148), randRange(36, 66),
-              2, i, 0, u
-            );
+          {
+            stops: [[0.20, 0.015, 0.055], [0.54, 0.04, 0.16], [0.80, 0.10, 0.27], [0.94, 0.25, 0.43]],
+            rim: [1.0, 0.74, 0.84],
+            dew: [1.0, 0.82, 0.88]
+          },
+          {
+            stops: [[0.34, 0.05, 0.19], [0.68, 0.16, 0.38], [0.88, 0.34, 0.56], [0.98, 0.58, 0.76]],
+            rim: [1.0, 0.90, 0.96],
+            dew: [1.0, 0.92, 0.97]
           }
+        ];
 
-          // 2 Lá xanh (part = 1)
-          const leafDefs = [[0.38, -1], [0.60, 1]];
-          for (let li = 0; li < leafDefs.length; li++) {
-            const [lh, side] = leafDefs[li];
-            const cxL = bx + dirX * bend * Math.pow(lh, 1.6);
-            const czL = bz + dirZ * bend * Math.pow(lh, 1.6);
-            const cyL = CONFIG.FLOOR_Y + lh * stemH;
-            for (let k = 0; k < 30; k++) {
-              const lu = rng();
-              const lw = randRange(-1, 1) * (1 - lu) * 0.09;
-              const ll = lu * 0.24;
-              const lx = cxL + tanX * side * ll + dirX * lw;
-              const lz = czL + tanZ * side * ll + dirZ * lw;
-              const ly = cyL + 0.07 * lu - 0.03 * lu * lu;
-              pushRosePoint(
-                lx, ly, lz,
-                randRange(40, 74), randRange(118, 175), randRange(46, 78),
-                2, i, 1, lh + 0.05 * li
+        // 5 tầng cánh hoa (tổng cộng 28 cánh uốn cong tạo dáng chén cúp thanh thoát)
+        const whorls = [
+          { cnt: 4, r0: 0.014, w: 0.062, h: 0.185, tilt: 0.11, cup: 0.048, curl: 0.022, by: 0.040, sLo: 0.04, sHi: 0.42 },
+          { cnt: 5, r0: 0.032, w: 0.095, h: 0.208, tilt: 0.29, cup: 0.060, curl: 0.038, by: 0.028, sLo: 0.16, sHi: 0.56 },
+          { cnt: 6, r0: 0.054, w: 0.128, h: 0.228, tilt: 0.50, cup: 0.068, curl: 0.056, by: 0.012, sLo: 0.32, sHi: 0.74 },
+          { cnt: 6, r0: 0.078, w: 0.156, h: 0.240, tilt: 0.74, cup: 0.064, curl: 0.074, by: -0.008, sLo: 0.46, sHi: 0.88 },
+          { cnt: 7, r0: 0.104, w: 0.182, h: 0.245, tilt: 1.00, cup: 0.052, curl: 0.094, by: -0.028, sLo: 0.56, sHi: 1.00 }
+        ];
+
+        function addLeaflet(ox, oy, oz, dirX, dirZ, pitchUp, rollTilt, len, wid, roseId, piv) {
+          const nu = 5, nv = 6;
+          const X = [], Y = [], Z = [], C = [];
+          const sideX = -dirZ, sideZ = dirX;
+          for (let j = 0; j < nv; j++) {
+            const v = j / (nv - 1);
+            const prof = Math.sin(Math.pow(v, 0.78) * Math.PI) * (0.94 + 0.08 * Math.sin(v * 20.0));
+            const droop = -0.055 * v * v + 0.035 * Math.sin(v * Math.PI);
+            for (let i = 0; i < nu; i++) {
+              const u = (i / (nu - 1)) * 2.0 - 1.0;
+              const lat = u * wid * prof;
+              const fold = Math.abs(u) * 0.022 * Math.sin(v * Math.PI);
+              const px = ox + dirX * (v * len) + sideX * lat;
+              const pz = oz + dirZ * (v * len) + sideZ * lat;
+              const py = oy + v * len * pitchUp + droop + fold + u * rollTilt * 0.03;
+              X.push(px); Y.push(py); Z.push(pz);
+              // Gân giữa sáng hơn, mép lá xanh đậm bóng
+              const vein = Math.exp(-u * u * 16.0) * 0.18;
+              C.push(
+                clamp(0.11 + 0.14 * v + vein, 0, 1),
+                clamp(0.30 + 0.24 * v + vein * 1.15 - Math.abs(u) * 0.06, 0, 1),
+                clamp(0.12 + 0.10 * v + vein * 0.4, 0, 1)
               );
             }
           }
+          pushGridSurface(X, Y, Z, C, nu, nv, false, piv, [roseId, 1.0, 0.5], null);
+        }
 
-          // Bông hồng xếp cánh xoắn ốc (part = 2)
+        for (let rIdx = 0; rIdx < CONFIG.N_ROSES; rIdx++) {
+          const ang = 0.36 + (rIdx * Math.PI * 2) / CONFIG.N_ROSES + rand(-0.06, 0.06);
+          const rr = CONFIG.ROSE_RADIUS + rand(-0.10, 0.10);
+          const bx = Math.cos(ang) * rr;
+          const bz = Math.sin(ang) * rr;
+          const stemH = rand(0.68, 1.02);
+          const bend = rand(0.08, 0.15);
+          const dirX = Math.cos(ang), dirZ = Math.sin(ang);
+          const tanX = -dirZ, tanZ = dirX;
+          const flowerScale = rand(0.95, 1.12);
+          const pal = palettes[rIdx % 2];
+
           const hx = bx + dirX * bend;
           const hz = bz + dirZ * bend;
           const hy = CONFIG.FLOOR_Y + stemH;
-          const roseR = randRange(0.22, 0.28);
-          const pal = palettes[i % 2];
-          const phaseOffset = randRange(0, Math.PI * 2);
+          const headPivot = [hx, hy, hz];
 
-          const nPetals = 185;
-          const nCup = 45;
-          const total = nPetals + nCup;
+          // Hướng đầu hoa hơi nghiêng duyên dáng ra ngoài
+          const tiltOut = rand(0.10, 0.24);
+          const ctO = Math.cos(tiltOut), stO = Math.sin(tiltOut);
+          const rotHead = (lx, ly, lz) => {
+            // Nghiêng quanh trục tiếp tuyến (tanX, 0, tanZ) -> đẩy +Y về phía (dirX, dirZ)
+            const rad = lx * dirX + lz * dirZ;
+            const tan = lx * tanX + lz * tanZ;
+            const nr = rad * ctO + ly * stO;
+            const ny = -rad * stO + ly * ctO;
+            return [hx + nr * dirX + tan * tanX, hy + ny, hz + nr * dirZ + tan * tanZ];
+          };
 
-          for (let k = 0; k < nPetals; k++) {
-            const u = k / (nPetals - 1);
-            const ga = k * 2.3999632 + phaseOffset;
-            const rad = roseR * Math.pow(u, 0.62) * (1 + 0.16 * Math.sin(5 * ga));
-            const px = hx + rad * Math.cos(ga);
-            const pz = hz + rad * Math.sin(ga);
-            const py = hy + 0.02 + 0.15 * Math.sqrt(u) + 0.03 * Math.cos(5 * ga) - 0.10 * Math.pow(u, 2.2);
+          // --- Thân cong 3D hình ống thuôn nhỏ ---
+          const sSeg = 8, sRadSeg = 7;
+          const sX = [], sY = [], sZ = [], sC = [];
+          for (let j = 0; j < sSeg; j++) {
+            const v = j / (sSeg - 1);
+            const cxS = bx + dirX * bend * Math.pow(v, 1.55);
+            const czS = bz + dirZ * bend * Math.pow(v, 1.55);
+            const cyS = CONFIG.FLOOR_Y + v * (stemH - 0.06);
+            const rad = lerp(0.036, 0.024, v);
+            for (let i = 0; i < sRadSeg; i++) {
+              const a = (i / (sRadSeg - 1)) * Math.PI * 2;
+              sX.push(cxS + Math.cos(a) * rad);
+              sZ.push(czS + Math.sin(a) * rad);
+              sY.push(cyS);
+              sC.push(lerp(0.10, 0.16, v), lerp(0.28, 0.44, v), lerp(0.11, 0.16, v));
+            }
+          }
+          pushGridSurface(sX, sY, sZ, sC, sRadSeg, sSeg, false, headPivot, [rIdx, 0.0, 0.5], null);
 
-            const ci = clamp(Math.floor((1 - u) * 3.4), 0, 3);
-            const base = rng() < 0.20 ? pal[4] : pal[ci];
-            pushRosePoint(
-              px, py, pz,
-              base[0] + randRange(-14, 14),
-              base[1] + randRange(-14, 14),
-              base[2] + randRange(-14, 14),
-              pick(petalSizes), i, 2, k / (total - 1)
+          // --- 2 cụm lá kép (mỗi cụm 3 lá chét) ---
+          const leafDefs = [
+            { h: 0.34, side: -1.0, yawOff: -0.35 },
+            { h: 0.58, side: 1.0, yawOff: 0.30 }
+          ];
+          for (const ld of leafDefs) {
+            const v = ld.h;
+            const attachX = bx + dirX * bend * Math.pow(v, 1.55);
+            const attachZ = bz + dirZ * bend * Math.pow(v, 1.55);
+            const attachY = CONFIG.FLOOR_Y + v * stemH;
+            const baseDir = Math.atan2(tanZ * ld.side, tanX * ld.side) + ld.yawOff;
+            const stemTipX = attachX + Math.cos(baseDir) * 0.11;
+            const stemTipZ = attachZ + Math.sin(baseDir) * 0.11;
+            const stemTipY = attachY + 0.035;
+            const lPiv = [attachX, attachY, attachZ];
+
+            // Lá đỉnh lớn ở giữa + 2 lá chét nhỏ 2 bên
+            addLeaflet(stemTipX, stemTipY, stemTipZ, Math.cos(baseDir), Math.sin(baseDir), 0.18, 0.0, 0.25, 0.088, rIdx, lPiv);
+            addLeaflet(
+              attachX + Math.cos(baseDir) * 0.06, attachY + 0.02, attachZ + Math.sin(baseDir) * 0.06,
+              Math.cos(baseDir - 0.85), Math.sin(baseDir - 0.85), 0.22, -0.4, 0.17, 0.062, rIdx, lPiv
+            );
+            addLeaflet(
+              attachX + Math.cos(baseDir) * 0.06, attachY + 0.02, attachZ + Math.sin(baseDir) * 0.06,
+              Math.cos(baseDir + 0.85), Math.sin(baseDir + 0.85), 0.22, 0.4, 0.17, 0.062, rIdx, lPiv
             );
           }
 
-          for (let k = 0; k < nCup; k++) {
-            const uc = rng();
-            const ac = randRange(0, Math.PI * 2);
-            const rc = roseR * 0.68 * Math.sqrt(uc);
-            const px = hx + rc * Math.cos(ac);
-            const pz = hz + rc * Math.sin(ac);
-            const py = hy - 0.06 + 0.12 * uc;
-            const base = rng() < 0.18 ? pal[4] : pal[2];
-            pushRosePoint(
-              px, py, pz,
-              base[0] + randRange(-14, 14),
-              base[1] + randRange(-14, 14),
-              base[2] + randRange(-14, 14),
-              pick(petalSizes), i, 2, (nPetals + k) / (total - 1)
-            );
+          // --- Đài hoa (Calyx) ---
+          const cNu = 10, cNv = 4;
+          const cX = [], cY = [], cZ = [], cC = [];
+          for (let j = 0; j < cNv; j++) {
+            const v = j / (cNv - 1);
+            const r = (0.026 + 0.072 * Math.sin(v * Math.PI * 0.56)) * flowerScale;
+            const ly = (-0.11 + 0.105 * v) * flowerScale;
+            for (let i = 0; i < cNu; i++) {
+              const a = (i / (cNu - 1)) * Math.PI * 2;
+              const wp = rotHead(Math.cos(a) * r, ly, Math.sin(a) * r);
+              cX.push(wp[0]); cY.push(wp[1]); cZ.push(wp[2]);
+              cC.push(lerp(0.11, 0.20, v), lerp(0.32, 0.50, v), lerp(0.12, 0.18, v));
+            }
           }
-        }
-      }
+          pushGridSurface(cX, cY, cZ, cC, cNu, cNv, true, headPivot, [rIdx, 2.0, 0.5], null);
 
-      // ===================== DỰNG VÒNG CHỮ "I LOVE YOU" 2 MẶT =====================
-      const textXArr = [];
-      const textYArr = [];
-      const textZArr = [];
-      const textRArr = [];
-      const textGArr = [];
-      const textBArr = [];
+          // --- 5 Lá đài nhọn uốn cong ôm lấy dưới nụ hoa ---
+          for (let si = 0; si < 5; si++) {
+            const az = (si * Math.PI * 2) / 5 + 0.22;
+            const ca = Math.cos(az), sa = Math.sin(az);
+            const txS = -sa, tzS = ca;
+            const spNu = 4, spNv = 5;
+            const pX = [], pY = [], pZ = [], pC = [];
+            for (let j = 0; j < spNv; j++) {
+              const v = j / (spNv - 1);
+              const w = Math.pow(1.0 - v, 0.72) * 0.044 * flowerScale;
+              const r = (0.068 + v * 0.195) * flowerScale;
+              const ly = (-0.055 - 0.065 * Math.pow(v, 1.38) + 0.032 * Math.sin(v * Math.PI)) * flowerScale;
+              for (let i = 0; i < spNu; i++) {
+                const u = (i / (spNu - 1)) * 2.0 - 1.0;
+                const wp = rotHead(ca * r + txS * u * w, ly, sa * r + tzS * u * w);
+                pX.push(wp[0]); pY.push(wp[1]); pZ.push(wp[2]);
+                pC.push(lerp(0.13, 0.24, v), lerp(0.36, 0.58, v), lerp(0.13, 0.20, v));
+              }
+            }
+            pushGridSurface(pX, pY, pZ, pC, spNu, spNv, false, headPivot, [rIdx, 2.0, 0.6], null);
+          }
 
-      function buildTextRing() {
-        const off = document.createElement("canvas");
-        off.width = 960;
-        off.height = 120;
-        const octx = off.getContext("2d");
-        octx.fillStyle = "#000";
-        octx.fillRect(0, 0, off.width, off.height);
-        octx.font = 'bold 46px Georgia, "Times New Roman", "Liberation Serif", serif';
-        octx.fillStyle = "#fff";
-        octx.textBaseline = "top";
-        octx.fillText(CONFIG.TEXT_CONTENT, 24, 24);
+          // --- 28 Cánh hoa hồng xếp 5 vòng xoắn ốc ---
+          let baseAz = rand(0, Math.PI * 2);
+          for (let wi = 0; wi < whorls.length; wi++) {
+            const wh = whorls[wi];
+            baseAz += 2.39996 * 0.61;
+            for (let pi = 0; pi < wh.cnt; pi++) {
+              const az = baseAz + (pi * Math.PI * 2) / wh.cnt + rand(-0.08, 0.08);
+              const ca = Math.cos(az), sa = Math.sin(az);
+              const tx = -sa, tz = ca;
+              const locTilt = wh.tilt + rand(-0.04, 0.05);
+              const ct = Math.cos(locTilt), st = Math.sin(locTilt);
+              const hm = wh.h * rand(0.94, 1.06) * flowerScale;
+              const wm = wh.w * rand(0.93, 1.07) * flowerScale;
+              const r0 = wh.r0 * flowerScale;
+              const by = wh.by * flowerScale;
+              const cup = wh.cup * flowerScale;
+              const curl = wh.curl * flowerScale;
+              const twist = rand(-0.09, 0.09) + 0.16 * (1.0 - wi / 5.0);
 
-        const raw = octx.getImageData(0, 0, off.width, off.height).data;
-        let minX = off.width, minY = off.height, maxX = -1, maxY = -1;
-        for (let y = 0; y < off.height; y++) {
-          for (let x = 0; x < off.width; x++) {
-            const v = raw[(y * off.width + x) * 4];
-            if (v > 35) {
-              if (x < minX) minX = x;
-              if (y < minY) minY = y;
-              if (x > maxX) maxX = x;
-              if (y > maxY) maxY = y;
+              const pNu = 7, pNv = 7;
+              const X = [], Y = [], Z = [], C = [], LT = [];
+              for (let j = 0; j < pNv; j++) {
+                const v = j / (pNv - 1);
+                const wProf = Math.pow(Math.sin(v * Math.PI * 0.78), 0.64);
+                const lipT = Math.max(0, (v - 0.54) / 0.46);
+                for (let i = 0; i < pNu; i++) {
+                  const u = (i / (pNu - 1)) * 2.0 - 1.0;
+                  const tipDip = 1.0 - 0.075 * Math.exp(-u * u / 0.14) * Math.pow(v, 3.0);
+                  const wave = 0.008 * Math.sin(u * 3.1 + pi * 1.4) * v * v * flowerScale;
+                  const pLat = u * wm * wProf + twist * wm * v * 0.40;
+                  const pLen = v * hm * tipDip;
+                  const cupD = -cup * (1.0 - 0.85 * u * u) * Math.sin(v * Math.PI * 0.92);
+                  const curlD = curl * Math.pow(lipT, 1.95) * (1.0 - 0.22 * u * u);
+                  const radLoc = cupD + curlD + wave;
+                  const hug = -0.042 * u * u * (0.3 + 0.7 * (1.0 - wi / 5.0)) * flowerScale;
+                  const outR = r0 + pLen * st + radLoc * ct + hug;
+                  const upY = by + pLen * ct - radLoc * st;
+
+                  const wp = rotHead(ca * outR + tx * pLat, upY, sa * outR + tz * pLat);
+                  X.push(wp[0]); Y.push(wp[1]); Z.push(wp[2]);
+
+                  const shade = lerp(wh.sLo, wh.sHi, 0.16 + 0.84 * Math.pow(v, 0.76));
+                  const baseCol = sampleGrad(pal.stops, shade);
+                  const rim = Math.pow(Math.max(0, (v - 0.75) / 0.25), 1.35) * (0.55 + 0.45 * (1.0 - 0.45 * u * u));
+                  C.push(
+                    lerp(baseCol[0], pal.rim[0], rim * 0.66),
+                    lerp(baseCol[1], pal.rim[1], rim * 0.66),
+                    lerp(baseCol[2], pal.rim[2], rim * 0.66)
+                  );
+                  LT.push(wi / 4.0);
+
+                  // Rắc hạt sương lấp lánh dọc mép ngoài cánh hoa
+                  if (j === pNv - 1 && (i === 1 || i === 3 || i === 5) && rng() < 0.72) {
+                    roseDewPos.push(wp[0] + rand(-0.012, 0.012), wp[1] + rand(0.0, 0.016), wp[2] + rand(-0.012, 0.012));
+                    roseDewCol.push(pal.dew[0], pal.dew[1], pal.dew[2]);
+                    roseDewSz.push(rand(2.4, 4.4));
+                    roseDewPh.push(rand(0, 6.28318));
+                    roseDewOrd.push(rIdx);
+                  }
+                }
+              }
+              pushGridSurface(X, Y, Z, C, pNu, pNv, false, headPivot, [rIdx, 3.0, 0.5], LT);
             }
           }
         }
-        if (maxX < minX) return;
 
-        const cropW = maxX - minX + 1;
-        const cropH = maxY - minY + 1;
-        const targetH = 20;
-        const targetW = Math.max(84, Math.round(targetH * (cropW / cropH)));
+        return {
+          pos: makeBuffer(new Float32Array(verts)),
+          norm: makeBuffer(new Float32Array(norms)),
+          col: makeBuffer(new Float32Array(cols)),
+          piv: makeBuffer(new Float32Array(pivots)),
+          meta: makeBuffer(new Float32Array(metas)),
+          idx: makeBuffer(new Uint16Array(indices), gl.ELEMENT_ARRAY_BUFFER),
+          count: indices.length
+        };
+      })();
 
-        const sm = document.createElement("canvas");
-        sm.width = targetW;
-        sm.height = targetH;
-        const sctx = sm.getContext("2d");
-        sctx.drawImage(off, minX, minY, cropW, cropH, 0, 0, targetW, targetH);
-        const sdata = sctx.getImageData(0, 0, targetW, targetH).data;
-
-        const spanAngle = 2.08;
-        const centers = [0, Math.PI];
-
-        for (let r = 0; r < targetH; r++) {
-          for (let c = 0; c < targetW; c++) {
-            const val = sdata[(r * targetW + c) * 4];
-            if (val <= 90) continue;
-            const lum = val / 255;
-            const u = c / Math.max(1, targetW - 1) - 0.5;
-            const py = CONFIG.FLOOR_Y + 0.09 + (1 - r / Math.max(1, targetH - 1)) * CONFIG.TEXT_HEIGHT;
-            const br = 0.72 + 0.28 * lum;
-
-            for (let ci = 0; ci < centers.length; ci++) {
-              const theta = centers[ci] + u * spanAngle;
-              textXArr.push(CONFIG.TEXT_RADIUS * Math.sin(theta));
-              textZArr.push(CONFIG.TEXT_RADIUS * Math.cos(theta));
-              textYArr.push(py);
-              textRArr.push(clamp(245 * br, 0, 255));
-              textGArr.push(clamp(212 * br, 0, 255));
-              textBArr.push(clamp(228 * br, 0, 255));
-            }
-          }
-        }
+      // 4) Trái tim 3D rỗng tâm (~48.400 hạt lấy mẫu đều theo độ dài cung)
+      function heartOuter(t) {
+        const s = Math.sin(t);
+        const hx = 16 * s * s * s;
+        const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        return [hx / 16, (hy + 2.3) / 15.6];
+      }
+      function heartInner(t) {
+        const s = Math.sin(t);
+        const hx = 16 * s * s * s;
+        // Cánh trong mềm hơn để không bị vệt nhọn gập giữa khe
+        const hy = 12.6 * Math.cos(t) - 3.2 * Math.cos(2 * t) - 0.9 * Math.cos(3 * t) - 0.35 * Math.cos(4 * t);
+        return [(hx / 16) * 0.42, (hy / 15.6) * 0.42 - 0.03];
       }
 
-      // Khởi tạo dữ liệu cảnh 3D
-      buildStars();
-      buildDisc();
-      buildHeart();
-      buildRibbon();
-      buildRoses();
-      buildTextRing();
-
-      const ROSE_N = roseXArr.length;
-      const roseX = Float32Array.from(roseXArr);
-      const roseY = Float32Array.from(roseYArr);
-      const roseZ = Float32Array.from(roseZArr);
-      const roseR = Float32Array.from(roseRArr);
-      const roseG = Float32Array.from(roseGArr);
-      const roseB = Float32Array.from(roseBArr);
-      const roseS = Uint8Array.from(roseSArr);
-      const roseId = Uint8Array.from(roseIdArr);
-      const rosePart = Uint8Array.from(rosePartArr);
-      const roseProg = Float32Array.from(roseProgArr);
-
-      const TEXT_N = textXArr.length;
-      const textX = Float32Array.from(textXArr);
-      const textY = Float32Array.from(textYArr);
-      const textZ = Float32Array.from(textZArr);
-      const textR = Float32Array.from(textRArr);
-      const textG = Float32Array.from(textGArr);
-      const textB = Float32Array.from(textBArr);
-
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      // ===================== VẼ PIXEL Z-BUFFER SIÊU NHANH =====================
-      function plotPixel(sx, sy, sz, packedColor, size) {
-        if (size <= 1) {
-          if (sx >= 0 && sx < cw && sy >= 0 && sy < ch) {
-            const idx = sy * cw + sx;
-            if (sz >= zbuf[idx]) {
-              zbuf[idx] = sz;
-              buf32[idx] = packedColor;
-            }
-          }
-          return;
+      // Bảng tra độ dài cung để phân bố hạt đều tắp quanh viền tim
+      const LUT_N = 512;
+      const lutArc = new Float32Array(LUT_N + 1);
+      const lutT = new Float32Array(LUT_N + 1);
+      {
+        let total = 0;
+        let prev = heartOuter(0);
+        lutArc[0] = 0;
+        lutT[0] = 0;
+        for (let i = 1; i <= LUT_N; i++) {
+          const t = (i / LUT_N) * Math.PI * 2;
+          const cur = heartOuter(t);
+          total += Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
+          lutArc[i] = total;
+          lutT[i] = t;
+          prev = cur;
         }
-        const off = -(size >> 1);
-        const y0 = Math.max(0, sy + off);
-        const y1 = Math.min(ch - 1, sy + off + size - 1);
-        const x0 = Math.max(0, sx + off);
-        const x1 = Math.min(cw - 1, sx + off + size - 1);
-        for (let py = y0; py <= y1; py++) {
-          let row = py * cw;
-          for (let px = x0; px <= x1; px++) {
-            const idx = row + px;
-            if (sz >= zbuf[idx]) {
-              zbuf[idx] = sz;
-              buf32[idx] = packedColor;
-            }
-          }
+        for (let i = 0; i <= LUT_N; i++) lutArc[i] /= total;
+      }
+      function sampleArcUniformT() {
+        const target = rng();
+        let lo = 0, hi = LUT_N;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (lutArc[mid] < target) lo = mid + 1;
+          else hi = mid;
         }
+        const i0 = Math.max(0, lo - 1);
+        const frac = (target - lutArc[i0]) / Math.max(1e-6, lutArc[lo] - lutArc[i0]);
+        return lerp(lutT[i0], lutT[lo], frac);
       }
 
-      function projectAndPlot(x, y, z, r, g, b, baseSize, cyw, syw, cp, sp, pScale) {
-        const x1 = x * cyw + z * syw;
-        const z1 = -x * syw + z * cyw;
-        const y2 = y * cp - z1 * sp;
-        const z2 = y * sp + z1 * cp;
-
-        const depth = CONFIG.CAM_DIST - z2;
-        if (depth <= 0.5) return;
-
-        const sc = fov / depth;
-        const sx = (centerX + x1 * sc) | 0;
-        const sy = (centerY - y2 * sc) | 0;
-        if (sx < -4 || sx >= cw + 4 || sy < -4 || sy >= ch + 4) return;
-
-        const shade = clamp(0.76 + 0.28 * ((z1 + 2.5) / 5.0), 0.55, 1.06);
-        const rr = Math.min(255, (r * shade) | 0);
-        const gg = Math.min(255, (g * shade) | 0);
-        const bb = Math.min(255, (b * shade) | 0);
-
-        const size = Math.max(1, Math.round(baseSize * pScale));
-        plotPixel(sx, sy, z2, packRGBA(rr, gg, bb), size);
+      function buildParticleBuffer(pos, col, sz, ph, ord, kind) {
+        return {
+          pos: makeBuffer(new Float32Array(pos)),
+          col: makeBuffer(new Float32Array(col)),
+          sz: makeBuffer(new Float32Array(sz)),
+          ph: makeBuffer(new Float32Array(ph)),
+          ord: makeBuffer(new Float32Array(ord)),
+          kind: makeBuffer(new Float32Array(kind)),
+          count: pos.length / 3
+        };
       }
 
-      function drawStars(t) {
-        const black = packRGBA(0, 0, 0);
-        buf32.fill(black);
-        zbuf.fill(-1e9);
+      const heartMainPts = (() => {
+        const N_SHELL = 38000;
+        const N_RIM = 8000;
+        const total = N_SHELL + N_RIM;
+        const pos = new Float32Array(total * 3);
+        const col = new Float32Array(total * 3);
+        const sz = new Float32Array(total);
+        const ph = new Float32Array(total);
+        const ord = new Float32Array(total);
+        const kind = new Float32Array(total);
+        const lx = -0.35, ly = 0.52, lz = 0.78;
+        let yMin = Infinity, yMax = -Infinity;
 
-        const sScale = clamp(scaleFactor, 0.72, 1.15);
-        for (let i = 0; i < N_STARS; i++) {
-          const tw = 0.44 + 0.56 * (0.5 + 0.5 * Math.sin(t * starSpeed[i] + starPhase[i]));
-          const r = Math.min(255, (starR[i] * tw) | 0);
-          const g = Math.min(255, (starG[i] * tw) | 0);
-          const b = Math.min(255, (starB[i] * tw) | 0);
-          const col = packRGBA(r, g, b);
+        for (let i = 0; i < total; i++) {
+          const t = sampleArcUniformT();
+          const [ox, oy] = heartOuter(t);
+          const [ix, iy] = heartInner(t);
+          let x, y, z, rC, gC, bC, pSz;
 
-          const x0 = (starU[i] * cw) | 0;
-          const y0 = (starV[i] * ch) | 0;
-          const sz = Math.max(1, Math.round(starSize[i] * sScale));
-          const xMax = Math.min(cw, x0 + sz);
-          const yMax = Math.min(ch, y0 + sz);
-          for (let py = y0; py < yMax; py++) {
-            const row = py * cw;
-            for (let px = x0; px < xMax; px++) {
-              buf32[row + px] = col;
+          if (i < N_SHELL) {
+            const v = rand(0, Math.PI * 2);
+            const b = clamp(0.5 + 0.5 * Math.cos(v) + randNorm() * 0.032, 0.0, 1.0);
+            const xn = lerp(ix, ox, b);
+            const yn = lerp(iy, oy, b);
+            const heightEnv = Math.pow(clamp((oy + 1.08) / 1.98, 0.0, 1.0), 0.55);
+            const cleftSoft = 1.0 - 0.22 * Math.exp(-Math.pow(Math.sin(t * 0.5), 2) / 0.038);
+            const zHalf = 0.37 * heightEnv * cleftSoft + 0.055;
+            const zn = Math.sin(v) * zHalf + randNorm() * 0.015;
+
+            x = xn * CONFIG.HEART_SCALE;
+            y = yn * CONFIG.HEART_SCALE + CONFIG.HEART_CY;
+            z = zn * CONFIG.HEART_SCALE;
+
+            const dx = ox - ix, dy = oy - iy;
+            const dlen = Math.hypot(dx, dy) || 1;
+            let nx = (dx / dlen) * Math.cos(v);
+            let ny = (dy / dlen) * Math.cos(v);
+            let nz = Math.sin(v) * 1.15;
+            const nl = Math.hypot(nx, ny, nz) || 1;
+            nx /= nl; ny /= nl; nz /= nl;
+
+            const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
+            const topF = clamp((oy + 1.0) * 0.5, 0.0, 1.0);
+
+            rC = clamp((92 + 124 * b + 44 * diff + 24 * topF + randNorm() * 10) / 255, 0.18, 1.0);
+            gC = clamp((30 + 82 * b + 62 * diff + 20 * topF + randNorm() * 9) / 255, 0.06, 0.94);
+            bC = clamp((64 + 98 * b + 50 * diff + 20 * topF + randNorm() * 11) / 255, 0.12, 0.99);
+
+            if (rng() < 0.085) {
+              rC = 1.0; gC = rand(0.82, 0.96); bC = rand(0.90, 1.0);
             }
+            pSz = rng() < 0.25 ? rand(3.0, 4.1) : rand(2.1, 3.0);
+          } else {
+            // Viền ngoài siêu sắc nét phát sáng hồng phấn/trắng ngọc trai
+            const r = rand(0.965, 1.022);
+            x = ox * r * CONFIG.HEART_SCALE;
+            y = oy * r * CONFIG.HEART_SCALE + CONFIG.HEART_CY;
+            z = randNorm() * 0.055 * CONFIG.HEART_SCALE;
+            rC = rand(0.95, 1.0);
+            gC = rand(0.68, 0.90);
+            bC = rand(0.84, 0.98);
+            pSz = rand(2.2, 3.6);
+          }
+
+          pos[i * 3] = x;
+          pos[i * 3 + 1] = y;
+          pos[i * 3 + 2] = z;
+          col[i * 3] = rC;
+          col[i * 3 + 1] = gC;
+          col[i * 3 + 2] = bC;
+          sz[i] = pSz;
+          ph[i] = rand(0, 6.28318);
+          kind[i] = 0.0;
+          if (y < yMin) yMin = y;
+          if (y > yMax) yMax = y;
+        }
+        const span = Math.max(1e-4, yMax - yMin);
+        for (let i = 0; i < total; i++) {
+          ord[i] = (pos[i * 3 + 1] - yMin) / span;
+        }
+        return {
+          pos: makeBuffer(pos), col: makeBuffer(col), sz: makeBuffer(sz),
+          ph: makeBuffer(ph), ord: makeBuffer(ord), kind: makeBuffer(kind),
+          count: total
+        };
+      })();
+
+      // 5) Nhóm hạt additive: bụi lõi tim + ruy-băng vàng đôi + đĩa lấp lánh + sương hoa + bụi bokeh + bụi chữ
+      const addPts = (() => {
+        const pos = [], col = [], sz = [], ph = [], ord = [], kind = [];
+
+        // (a) Bụi sáng trôi lơ lửng trong khoang rỗng trái tim (2.400 hạt)
+        for (let i = 0; i < 2400; i++) {
+          const t = sampleArcUniformT();
+          const [ix, iy] = heartInner(t);
+          const f = rand(0.08, 0.98);
+          pos.push(ix * f * CONFIG.HEART_SCALE, (iy * f - 0.01) * CONFIG.HEART_SCALE + CONFIG.HEART_CY, randNorm() * 0.16 * CONFIG.HEART_SCALE);
+          col.push(rand(0.86, 1.0), rand(0.45, 0.80), rand(0.66, 0.94));
+          sz.push(rand(1.8, 3.3));
+          ph.push(rand(0, 6.28318));
+          ord.push(clamp((iy * f + 0.55) / 1.1, 0, 1));
+          kind.push(0.0);
+        }
+
+        // (b) Ruy-băng vàng đôi uốn lượn (11.000 hạt)
+        const goldPal = [
+          [1.0, 0.97, 0.80],
+          [1.0, 0.89, 0.48],
+          [0.95, 0.74, 0.28],
+          [0.78, 0.56, 0.18]
+        ];
+        const nPerStrand = 5500;
+        for (let st = 0; st < 2; st++) {
+          for (let j = 0; j < nPerStrand; j++) {
+            const u = j / nPerStrand;
+            const phi = -Math.PI + u * Math.PI * 2;
+            const band = randNorm() * 0.036;
+            const radialJ = randNorm() * 0.032;
+            const rx = (2.58 + radialJ) * Math.cos(phi);
+            const rz = (1.70 + radialJ) * Math.sin(phi);
+            const wave = 0.115 * Math.sin(3.0 * phi + st * 1.48);
+            const ry = 0.54 + 0.145 * rx - 0.17 * Math.sin(phi) + wave + band;
+            // Sáng champagne ở tâm dải, vàng đồng đậm dần ra mép
+            const edgeF = Math.min(1, Math.abs(band) / 0.065);
+            const gBase = edgeF < 0.35 ? goldPal[0] : edgeF < 0.68 ? goldPal[1] : (rng() < 0.7 ? goldPal[2] : goldPal[3]);
+            pos.push(rx, ry, rz);
+            col.push(gBase[0], gBase[1], gBase[2]);
+            sz.push(edgeF < 0.3 ? rand(2.2, 3.8) : rand(1.6, 2.9));
+            ph.push(phi);
+            ord.push(u);
+            kind.push(1.0);
           }
         }
+
+        // (c) Hạt sáng trên đĩa tròn + viền đôi sắc nét (18.000 hạt)
+        const nFill = 15200, nRim = 2800;
+        for (let i = 0; i < nFill; i++) {
+          const r = CONFIG.DISC_RADIUS * Math.sqrt(rng());
+          const th = rand(0, Math.PI * 2);
+          const glow = clamp(1.0 - Math.pow(r / CONFIG.DISC_RADIUS, 1.35), 0.0, 1.0);
+          const sh = rand(0.55, 1.08);
+          pos.push(Math.cos(th) * r, CONFIG.FLOOR_Y + rand(0.004, 0.018), Math.sin(th) * r);
+          col.push(
+            clamp((0.50 + 0.24 * glow) * sh, 0.18, 0.94),
+            clamp((0.46 + 0.18 * glow) * sh, 0.16, 0.88),
+            clamp((0.54 + 0.22 * glow) * sh, 0.22, 0.96)
+          );
+          sz.push(rng() < 0.22 ? rand(2.5, 3.3) : rand(1.5, 2.3));
+          ph.push(rand(0, 6.28318));
+          ord.push(0.0);
+          kind.push(2.0);
+        }
+        for (let i = 0; i < nRim; i++) {
+          const th = (i / nRim) * Math.PI * 2 + rand(-0.008, 0.008);
+          const isOuter = i % 2 === 0;
+          const r = (isOuter ? CONFIG.DISC_RADIUS : CONFIG.DISC_RADIUS - 0.075) + rand(-0.014, 0.014);
+          pos.push(Math.cos(th) * r, CONFIG.FLOOR_Y + rand(0.006, 0.022), Math.sin(th) * r);
+          col.push(rand(0.72, 0.92), rand(0.64, 0.84), rand(0.76, 0.96));
+          sz.push(isOuter ? rand(2.4, 3.5) : rand(1.9, 2.7));
+          ph.push(th * 3.0);
+          ord.push(0.0);
+          kind.push(2.0);
+        }
+
+        // (d) Hạt sương lấp lánh quanh hoa hồng
+        for (let i = 0; i < roseDewSz.length; i++) {
+          pos.push(roseDewPos[i * 3], roseDewPos[i * 3 + 1], roseDewPos[i * 3 + 2]);
+          col.push(roseDewCol[i * 3], roseDewCol[i * 3 + 1], roseDewCol[i * 3 + 2]);
+          sz.push(roseDewSz[i]);
+          ph.push(roseDewPh[i]);
+          ord.push(roseDewOrd[i]);
+          kind.push(3.0);
+        }
+
+        // (e) Bụi sáng hồng/vàng trôi ngược lên (240 hạt)
+        for (let i = 0; i < 240; i++) {
+          const r = rand(0.8, 3.5);
+          const th = rand(0, Math.PI * 2);
+          pos.push(Math.cos(th) * r, 0, Math.sin(th) * r);
+          const isGold = rng() < 0.38;
+          if (isGold) col.push(1.0, 0.88, 0.56);
+          else col.push(1.0, 0.72, 0.88);
+          sz.push(rand(2.6, 5.2));
+          ph.push(rand(0, 6.28318));
+          ord.push(rng());
+          kind.push(4.0);
+        }
+
+        return buildParticleBuffer(pos, col, sz, ph, ord, kind);
+      })();
+
+      // 6) Texture chữ "I Love You" 2048×288 + 2 dải cong 3D nghiêng nhẹ 12°
+      const textResources = (() => {
+        const tw = 2048, th = 288;
+        const c = document.createElement("canvas");
+        c.width = tw;
+        c.height = th;
+        const cx = c.getContext("2d");
+        cx.clearRect(0, 0, tw, th);
+
+        const fontStr = 'bold 162px Georgia, "Times New Roman", "Palatino Linotype", serif';
+        cx.font = fontStr;
+        cx.textBaseline = "middle";
+        cx.textAlign = "left";
+
+        // Vẽ giãn chữ sang trọng để cân đối tỷ lệ 1:1 khi uốn cong quanh trụ đĩa
+        const chars = Array.from(CONFIG.TEXT_CONTENT);
+        const tracking = 28;
+        let totalW = 0;
+        const widths = chars.map((ch) => {
+          const w = ch === " " ? 58 : cx.measureText(ch).width;
+          totalW += w;
+          return w;
+        });
+        totalW += tracking * Math.max(0, chars.length - 1);
+        const startX = (tw - totalW) * 0.5;
+        const drawY = th * 0.53;
+
+        const drawTracked = () => {
+          let x = startX;
+          for (let i = 0; i < chars.length; i++) {
+            if (chars[i] !== " ") {
+              cx.strokeText(chars[i], x, drawY);
+              cx.fillText(chars[i], x, drawY);
+            }
+            x += widths[i] + tracking;
+          }
+        };
+
+        // Lớp bóng hồng dịu bên ngoài để chữ cực nổi
+        cx.save();
+        cx.strokeStyle = "rgba(88, 18, 52, 0.72)";
+        cx.lineWidth = 10;
+        cx.lineJoin = "round";
+        cx.shadowColor = "rgba(255, 130, 192, 0.92)";
+        cx.shadowBlur = 24;
+        cx.fillStyle = "rgba(255, 190, 224, 0.72)";
+        drawTracked();
+        cx.restore();
+
+        // Lớp chữ sắc nét ánh hồng ngọc trai
+        const grad = cx.createLinearGradient(0, drawY - 82, 0, drawY + 82);
+        grad.addColorStop(0.0, "#fff8fc");
+        grad.addColorStop(0.45, "#ffd5ea");
+        grad.addColorStop(1.0, "#ef9dc6");
+        cx.strokeStyle = "rgba(255, 240, 248, 0.45)";
+        cx.lineWidth = 2.0;
+        cx.lineJoin = "round";
+        cx.fillStyle = grad;
+        drawTracked();
+
+        // Tạo WebGL texture
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        // 2 dải cong đối diện (0° mặt trước & 180° mặt sau)
+        const seg = 64;
+        const pos = [], norm = [], uv = [], idx = [];
+        const tPos = [], tCol = [], tSz = [], tPh = [], tOrd = [], tKind = [];
+
+        for (const centerAng of [0, Math.PI]) {
+          const base = pos.length / 3;
+          for (let i = 0; i <= seg; i++) {
+            const u = i / seg;
+            const ang = centerAng + (u - 0.5) * CONFIG.TEXT_SPAN_RAD;
+            const sa = Math.sin(ang), ca = Math.cos(ang);
+            const dr = CONFIG.TEXT_RADIUS_BOT - CONFIG.TEXT_RADIUS_TOP;
+            const dy = CONFIG.TEXT_Y_TOP - CONFIG.TEXT_Y_BOT;
+            const nLen = Math.hypot(dy, dr) || 1;
+            const nr = dy / nLen, ny = dr / nLen;
+
+            // Đỉnh trên (uv.y = 0)
+            pos.push(sa * CONFIG.TEXT_RADIUS_TOP, CONFIG.TEXT_Y_TOP, ca * CONFIG.TEXT_RADIUS_TOP);
+            norm.push(sa * nr, ny, ca * nr);
+            uv.push(u, 0.0);
+
+            // Đỉnh dưới (uv.y = 1)
+            pos.push(sa * CONFIG.TEXT_RADIUS_BOT, CONFIG.TEXT_Y_BOT, ca * CONFIG.TEXT_RADIUS_BOT);
+            norm.push(sa * nr, ny, ca * nr);
+            uv.push(u, 1.0);
+          }
+          for (let i = 0; i < seg; i++) {
+            const a = base + i * 2;
+            idx.push(a, a + 1, a + 3, a, a + 3, a + 2);
+          }
+
+          // Hạt lấp lánh nhẹ dọc vùng chữ
+          for (let k = 0; k < 200; k++) {
+            const u = rand(0.06, 0.94);
+            const v = rand(0.15, 0.85);
+            const ang = centerAng + (u - 0.5) * CONFIG.TEXT_SPAN_RAD;
+            const r = lerp(CONFIG.TEXT_RADIUS_TOP, CONFIG.TEXT_RADIUS_BOT, v) + 0.025;
+            const y = lerp(CONFIG.TEXT_Y_TOP, CONFIG.TEXT_Y_BOT, v);
+            tPos.push(Math.sin(ang) * r, y, Math.cos(ang) * r);
+            tCol.push(1.0, rand(0.84, 0.96), rand(0.92, 1.0));
+            tSz.push(rand(2.0, 4.0));
+            tPh.push(rand(0, 6.28318));
+            tOrd.push(0.0);
+            tKind.push(5.0);
+          }
+        }
+
+        return {
+          tex,
+          pos: makeBuffer(new Float32Array(pos)),
+          norm: makeBuffer(new Float32Array(norm)),
+          uv: makeBuffer(new Float32Array(uv)),
+          idx: makeBuffer(new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER),
+          count: idx.length,
+          sparkles: buildParticleBuffer(tPos, tCol, tSz, tPh, tOrd, tKind)
+        };
+      })();
+
+      // ===================== CO GIÃN MÀN HÌNH =====================
+      let dpr = 1;
+      let aspect = 1;
+      function resize() {
+        const vw = Math.max(320, window.innerWidth || 800);
+        const vh = Math.max(320, window.innerHeight || 800);
+        dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        aspect = vw / vh;
+        gl.viewport(0, 0, canvas.width, canvas.height);
       }
+      resize();
+      window.addEventListener("resize", resize);
 
       // ===================== TRẠNG THÁI HOẠT ẢNH & TƯƠNG TÁC =====================
       const state = {
@@ -1013,16 +1733,29 @@
         start: 0,
         modeStart: 0,
         pauseTime: 0,
-        idleTime: 0,
         yaw: 0,
         baseYaw: 0,
-        dragYawOffset: 0,
-        dragPitchOffset: 0,
+        dragYaw: 0,
+        dragPitch: 0,
+        zoom: 1.0,
+        targetZoom: 1.0,
         dragging: false,
         lastX: 0,
         lastY: 0,
+        pointers: new Map(),
+        pinchDist: 0,
         muted: false
       };
+
+      function updatePauseUI() {
+        pauseIcon.style.display = state.paused ? "none" : "block";
+        playIcon.style.display = state.paused ? "block" : "none";
+      }
+      function updateMuteUI() {
+        soundOnIcon.style.display = state.muted ? "none" : "block";
+        soundOffIcon.style.display = state.muted ? "block" : "none";
+        muteBtn.classList.toggle("active", !state.muted);
+      }
 
       function startGift() {
         const now = performance.now() / 1000;
@@ -1033,8 +1766,9 @@
         state.modeStart = now;
         state.yaw = 0;
         state.baseYaw = 0;
-        state.dragYawOffset = 0;
-        state.dragPitchOffset = 0;
+        state.dragYaw = 0;
+        state.dragPitch = 0;
+        state.targetZoom = 1.0;
 
         introOverlay.classList.add("hidden");
         controls.classList.add("visible");
@@ -1043,26 +1777,13 @@
         try {
           bgMusic.currentTime = 0;
           bgMusic.muted = state.muted;
-          const playPromise = bgMusic.play();
-          if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(() => {
-              showToast("Chạm biểu tượng loa ở dưới để bật nhạc nhé");
-            });
+          const p = bgMusic.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => showToast("Chạm biểu tượng loa ở dưới để bật nhạc nhé"));
           }
-        } catch (_err) {
+        } catch (_e) {
           showToast("Không tìm thấy file nhacc.mp3 cùng thư mục");
         }
-      }
-
-      function updatePauseUI() {
-        pauseIcon.style.display = state.paused ? "none" : "block";
-        playIcon.style.display = state.paused ? "block" : "none";
-      }
-
-      function updateMuteUI() {
-        soundOnIcon.style.display = state.muted ? "none" : "block";
-        soundOffIcon.style.display = state.muted ? "block" : "none";
-        muteBtn.classList.toggle("active", !state.muted);
       }
 
       function togglePause() {
@@ -1099,14 +1820,13 @@
         state.modeStart = now;
         state.yaw = 0;
         state.baseYaw = 0;
-        state.dragYawOffset = 0;
-        state.dragPitchOffset = 0;
+        state.dragYaw = 0;
+        state.dragPitch = 0;
+        state.targetZoom = 1.0;
         updatePauseUI();
         try {
           bgMusic.currentTime = 0;
-          if (!state.muted) {
-            bgMusic.play().catch(() => {});
-          }
+          if (!state.muted) bgMusic.play().catch(() => {});
         } catch (_e) {}
       }
 
@@ -1127,7 +1847,6 @@
         }
       }
 
-      // Bắt sự kiện nút & phím tắt
       openGiftBtn.addEventListener("click", startGift);
       pauseBtn.addEventListener("click", togglePause);
       replayBtn.addEventListener("click", replay);
@@ -1146,46 +1865,126 @@
         }
       });
 
-      // Kéo chuột / vuốt ngón tay để xoay thử mô hình 3D tự do
+      // Kéo xoay 360° + phóng to/thu nhỏ bằng con lăn hoặc 2 ngón tay
       canvas.addEventListener("pointerdown", (e) => {
         if (!state.started) return;
-        state.dragging = true;
-        state.lastX = e.clientX;
-        state.lastY = e.clientY;
+        state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (state.pointers.size === 1) {
+          state.dragging = true;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+        } else if (state.pointers.size === 2) {
+          const pts = Array.from(state.pointers.values());
+          state.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
         canvas.setPointerCapture?.(e.pointerId);
       });
 
       canvas.addEventListener("pointermove", (e) => {
+        if (!state.pointers.has(e.pointerId)) return;
+        state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (state.pointers.size === 2) {
+          const pts = Array.from(state.pointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (state.pinchDist > 10) {
+            state.targetZoom = clamp(state.targetZoom * (state.pinchDist / d), 0.56, 1.55);
+          }
+          state.pinchDist = d;
+          return;
+        }
         if (!state.dragging) return;
         const dx = e.clientX - state.lastX;
         const dy = e.clientY - state.lastY;
         state.lastX = e.clientX;
         state.lastY = e.clientY;
-        state.dragYawOffset += dx * 0.008;
-        state.dragPitchOffset = clamp(state.dragPitchOffset + dy * 0.005, -0.22, 0.36);
+        state.dragYaw += dx * 0.0075;
+        state.dragPitch = clamp(state.dragPitch + dy * 0.0055, -0.22, 0.72);
       });
 
-      function endDrag() {
-        state.dragging = false;
+      function endPointer(e) {
+        state.pointers.delete(e.pointerId);
+        if (state.pointers.size < 2) state.pinchDist = 0;
+        if (state.pointers.size === 0) state.dragging = false;
       }
-      canvas.addEventListener("pointerup", endDrag);
-      canvas.addEventListener("pointercancel", endDrag);
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+
+      canvas.addEventListener("wheel", (e) => {
+        if (!state.started) return;
+        e.preventDefault();
+        state.targetZoom = clamp(state.targetZoom + e.deltaY * 0.0008, 0.56, 1.55);
+      }, { passive: false });
 
       bgMusic.addEventListener("error", () => {
         showToast("Hãy đặt file nhacc.mp3 cùng thư mục với index.html");
       });
 
-      // ===================== VÒNG LẶP RENDER 3D =====================
-      function renderFrame(ms) {
+      // ===================== RENDER MỖI KHUNG HÌNH =====================
+      function drawParticleGroup(buf, blendAdditive, depthWrite, uni) {
+        if (blendAdditive) gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(depthWrite);
+
+        bindAttr(particleProg.a.aPos, buf.pos, 3);
+        bindAttr(particleProg.a.aColor, buf.col, 3);
+        bindAttr(particleProg.a.aSize, buf.sz, 1);
+        bindAttr(particleProg.a.aPhase, buf.ph, 1);
+        bindAttr(particleProg.a.aOrder, buf.ord, 1);
+        bindAttr(particleProg.a.aKind, buf.kind, 1);
+
+        gl.uniformMatrix4fv(particleProg.u.uVP, false, uni.vp);
+        gl.uniformMatrix4fv(particleProg.u.uModel, false, uni.model);
+        gl.uniform1f(particleProg.u.uTime, uni.time);
+        gl.uniform1f(particleProg.u.uElapsed, uni.elapsed);
+        gl.uniform1f(particleProg.u.uScalePx, uni.scalePx);
+        gl.uniform1f(particleProg.u.uMaxPt, maxPointSize);
+        gl.uniform1f(particleProg.u.uHeartGrow, uni.heartGrow);
+        gl.uniform1f(particleProg.u.uHeartCy, CONFIG.HEART_CY);
+        gl.uniform1f(particleProg.u.uHeartPulse, uni.heartPulse);
+        gl.uniform1f(particleProg.u.uRibbonProg, uni.ribbonProg);
+        gl.uniform1f(particleProg.u.uRosesStart, CONFIG.ROSES_START);
+        gl.uniform1f(particleProg.u.uRoseStagger, CONFIG.ROSE_STAGGER);
+        gl.uniform1f(particleProg.u.uTextAlpha, uni.textAlpha);
+
+        gl.drawArrays(gl.POINTS, 0, buf.count);
+      }
+
+      function render(ms) {
         const now = ms / 1000;
+        gl.clearColor(0.0, 0.0, 0.0, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.disable(gl.CULL_FACE);
+
+        // 1) Nền cosmic tối mịn + quầng sáng hồng phía sau tim
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.disable(gl.BLEND);
+        useProg(bgProg);
+        bindAttr(bgProg.a.aPos, bgQuadBuf, 2);
+        gl.uniform1f(bgProg.u.uAspect, aspect);
+        gl.uniform1f(bgProg.u.uGlow, state.started ? 1.0 : 0.45);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        // 2) Sao nền lấp lánh phủ kín toàn màn hình
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        useProg(starProg);
+        bindAttr(starProg.a.aNdc, starData.ndc, 2);
+        bindAttr(starProg.a.aColor, starData.col, 3);
+        bindAttr(starProg.a.aSize, starData.sz, 1);
+        bindAttr(starProg.a.aPhase, starData.ph, 1);
+        bindAttr(starProg.a.aSpeed, starData.sp, 1);
+        gl.uniform1f(starProg.u.uTime, now);
+        gl.uniform1f(starProg.u.uDpr, dpr);
+        gl.uniform1f(starProg.u.uMaxPt, maxPointSize);
+        gl.drawArrays(gl.POINTS, 0, starData.count);
 
         if (!state.started) {
-          drawStars(now);
-          ctx.putImageData(imgData, 0, 0);
-          requestAnimationFrame(renderFrame);
+          requestAnimationFrame(render);
           return;
         }
 
+        // Cập nhật chu trình hoạt ảnh grow -> spin -> sway
         let el;
         if (state.mode === "paused") {
           el = state.pauseTime - state.start;
@@ -1193,19 +1992,18 @@
           el = now - state.start;
           if (state.mode === "grow") {
             if (el < CONFIG.HEART_GROW_END) {
-              const u = el / CONFIG.HEART_GROW_END;
-              state.yaw = -Math.PI * 2 * (1 - easeInOut(u));
+              state.yaw = -Math.PI * 2 * (1.0 - easeInOut(el / CONFIG.HEART_GROW_END));
             } else {
-              state.yaw = 0;
+              state.yaw = 0.0;
             }
             if (el >= CONFIG.GROW_TOTAL) {
               state.mode = "spin";
-              state.baseYaw = 0;
+              state.baseYaw = 0.0;
               state.modeStart = now;
             }
           } else if (state.mode === "spin") {
             const u = (now - state.modeStart) / CONFIG.SPIN_DUR;
-            if (u >= 1) {
+            if (u >= 1.0) {
               state.yaw = state.baseYaw;
               state.mode = "sway";
               state.modeStart = now;
@@ -1219,149 +2017,122 @@
               state.mode = "spin";
               state.modeStart = now;
             } else {
-              state.yaw =
-                state.baseYaw +
-                CONFIG.SWAY_AMP * Math.sin(u * ((Math.PI * 2) / (CONFIG.SWAY_DUR * 0.5)));
+              state.yaw = state.baseYaw + CONFIG.SWAY_AMP * Math.sin(u * ((Math.PI * 2) / (CONFIG.SWAY_DUR * 0.5)));
             }
           }
         }
 
-        // Góc pitch tự nhẹ nhàng trở về góc mặc định khi thả tay
-        if (!state.dragging) {
-          state.dragPitchOffset *= 0.96;
-        }
+        state.zoom = lerp(state.zoom, state.targetZoom, 0.14);
+        const totalYaw = state.yaw + state.dragYaw;
+        const totalPitch = CONFIG.BASE_PITCH + state.dragPitch;
 
-        const totalYaw = state.yaw + state.dragYawOffset;
-        const totalPitch = CONFIG.CAM_PITCH + state.dragPitchOffset;
-        const cyw = Math.cos(totalYaw);
-        const syw = Math.sin(totalYaw);
-        const cp = Math.cos(totalPitch);
-        const sp = Math.sin(totalPitch);
-        const pScale = clamp(scaleFactor * 0.98, 0.58, 1.05);
+        // Tự điều chỉnh khoảng cách camera cho màn hình điện thoại dọc & desktop ngang
+        const portraitBoost = aspect < 0.85 ? (0.85 / Math.max(0.42, aspect)) * 0.84 : 1.0;
+        const camDist = CONFIG.BASE_DIST * portraitBoost * state.zoom;
+        const fovY = 0.69; // ~39.5° cho phối cảnh 3D thanh thoát
+        const proj = matPerspective(fovY, aspect, 0.4, 45.0);
+        const view = mulMat4(
+          matTranslate(0, 0, -camDist),
+          mulMat4(matRotateX(totalPitch), matTranslate(0, -CONFIG.TARGET_Y, 0))
+        );
+        const vp = mulMat4(proj, view);
+        const model = matRotateY(totalYaw);
 
-        // 1) Nền sao lấp lánh
-        drawStars(el);
+        const camX = 0.0;
+        const camY = CONFIG.TARGET_Y + Math.sin(totalPitch) * camDist;
+        const camZ = Math.cos(totalPitch) * camDist;
 
-        // 2) Đĩa tròn hạt xám-tím
-        for (let i = 0; i < DISC_N; i++) {
-          projectAndPlot(
-            discX[i], discY[i], discZ[i],
-            discR[i], discG[i], discB[i],
-            discS[i], cyw, syw, cp, sp, pScale
-          );
-        }
+        const heartGrow = 1.0 - Math.pow(1.0 - clamp(el / CONFIG.HEART_GROW_END, 0, 1), 3);
+        const beatRaw = el > CONFIG.HEART_GROW_END ? (el - CONFIG.HEART_GROW_END) * 2.75 : 0;
+        const heartPulse = el > CONFIG.HEART_GROW_END
+          ? 1.0 + 0.022 * Math.sin(beatRaw) + 0.008 * Math.sin(beatRaw * 2.0)
+          : 1.0;
+        const ribbonProg = clamp((el - CONFIG.RIBBON_START) / CONFIG.RIBBON_DUR, 0, 1);
+        const textAlpha = easeInOut((el - CONFIG.TEXT_START) / CONFIG.TEXT_DUR);
+        const heartGlow = heartGrow * (0.85 + 0.15 * Math.sin(beatRaw));
 
-        // 3) Trái tim 3D rỗng tâm mọc từ đáy lên + nhịp đập nhẹ
-        const hp = easeOutCubic(el / CONFIG.HEART_GROW_END);
-        const pulse =
-          el > CONFIG.HEART_GROW_END
-            ? 1 + 0.022 * Math.sin((el - CONFIG.HEART_GROW_END) * 2.6)
-            : 1;
-        const isGrowingHeart = el < CONFIG.HEART_GROW_END;
+        const scalePx = clamp(canvas.height / 760.0, 0.65, 2.2) * (aspect < 0.85 ? 0.72 : 1.05);
+        const pUni = {
+          vp, model, time: el, elapsed: el, scalePx,
+          heartGrow, heartPulse, ribbonProg, textAlpha
+        };
 
-        for (let i = 0; i < HEART_N; i++) {
-          if (heartHN[i] > hp) continue;
-          const hx = heartX[i] * pulse;
-          const hy = (heartY[i] - CONFIG.HEART_CY) * pulse + CONFIG.HEART_CY;
-          const hz = heartZ[i] * pulse;
+        // 3) Mặt đĩa tròn mờ có quầng hồng dưới tim (ghi depth buffer để che chữ phía sau tự nhiên)
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+        gl.depthMask(true);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        useProg(discFloorProg);
+        bindAttr(discFloorProg.a.aPos, floorMesh.pos, 3);
+        bindAttr(discFloorProg.a.aLocal, floorMesh.loc, 2);
+        gl.uniformMatrix4fv(discFloorProg.u.uVP, false, vp);
+        gl.uniformMatrix4fv(discFloorProg.u.uModel, false, model);
+        gl.uniform1f(discFloorProg.u.uFloorY, CONFIG.FLOOR_Y);
+        gl.uniform1f(discFloorProg.u.uRadius, CONFIG.DISC_RADIUS + 0.03);
+        gl.uniform1f(discFloorProg.u.uHeartGlow, heartGlow);
+        gl.drawArrays(gl.TRIANGLES, 0, floorMesh.count);
 
-          const tw = 0.88 + 0.16 * Math.sin(el * 3.1 + heartPhase[i]);
-          let r = heartR[i] * tw;
-          let g = heartG[i] * tw;
-          let b = heartB[i] * tw;
-          if (isGrowingHeart && hp - heartHN[i] < 0.065) {
-            r += 48;
-            g += 48;
-            b += 48;
-          }
-
-          projectAndPlot(hx, hy, hz, r, g, b, heartS[i], cyw, syw, cp, sp, pScale);
-        }
-
-        // 4) Hai dải ruy-băng vàng uốn lượn quanh trái tim
-        if (el >= CONFIG.RIBBON_START) {
-          const rp = Math.min(1, (el - CONFIG.RIBBON_START) / CONFIG.RIBBON_DUR);
-          const ribDrawing = rp < 1;
-          for (let i = 0; i < RIB_N; i++) {
-            const ord = ribOrder[i];
-            if (ord > rp) continue;
-            const phi = ribPhi[i];
-            const stId = ribStrand[i];
-            const rx = (2.50 + ribJr[i]) * Math.cos(phi);
-            const rz = (1.64 + ribJr[i]) * Math.sin(phi);
-            const wave =
-              0.11 * Math.sin(3 * phi + stId * 1.45) +
-              0.045 * Math.sin(4 * phi - el * 2.1);
-            const ry = 0.54 + 0.14 * rx - 0.18 * Math.sin(phi) + wave + ribJy[i];
-
-            let r = ribR[i];
-            let g = ribG[i];
-            let b = ribB[i];
-            if (ribDrawing && rp - ord < 0.06) {
-              r += 55;
-              g += 55;
-              b += 55;
-            }
-            projectAndPlot(rx, ry, rz, r, g, b, ribS[i], cyw, syw, cp, sp, pScale);
-          }
-        }
-
-        // 5) Vòng 9 hoa hồng nở tuần tự quanh tâm đĩa
+        // 4) 9 Bông hoa hồng 3D tả thực (smooth shaded mesh)
         if (el >= CONFIG.ROSES_START) {
-          const rElapsed = el - CONFIG.ROSES_START;
-          for (let i = 0; i < ROSE_N; i++) {
-            const id = roseId[i];
-            const pI = (rElapsed - id * CONFIG.ROSE_STAGGER) / CONFIG.ROSE_GROW_DUR;
-            if (pI <= 0) continue;
-            if (pI < 1) {
-              const part = rosePart[i];
-              const prog = roseProg[i];
-              if (part === 0 && prog > Math.min(1, pI / 0.48)) continue;
-              if (part === 1 && prog > clamp((pI - 0.30) / 0.35, 0, 1)) continue;
-              if (part === 2 && prog > clamp((pI - 0.50) / 0.50, 0, 1)) continue;
-            }
-            projectAndPlot(
-              roseX[i], roseY[i], roseZ[i],
-              roseR[i], roseG[i], roseB[i],
-              roseS[i], cyw, syw, cp, sp, pScale
-            );
-          }
+          gl.depthMask(true);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+          useProg(roseProg);
+          bindAttr(roseProg.a.aPos, roseMesh.pos, 3);
+          bindAttr(roseProg.a.aNormal, roseMesh.norm, 3);
+          bindAttr(roseProg.a.aColor, roseMesh.col, 3);
+          bindAttr(roseProg.a.aPivot, roseMesh.piv, 3);
+          bindAttr(roseProg.a.aMeta, roseMesh.meta, 3);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, roseMesh.idx);
+          gl.uniformMatrix4fv(roseProg.u.uVP, false, vp);
+          gl.uniformMatrix4fv(roseProg.u.uModel, false, model);
+          gl.uniform1f(roseProg.u.uElapsed, el);
+          gl.uniform1f(roseProg.u.uRosesStart, CONFIG.ROSES_START);
+          gl.uniform1f(roseProg.u.uRoseStagger, CONFIG.ROSE_STAGGER);
+          gl.uniform1f(roseProg.u.uRoseGrowDur, CONFIG.ROSE_GROW_DUR);
+          gl.uniform1f(roseProg.u.uFloorY, CONFIG.FLOOR_Y);
+          gl.uniform3f(roseProg.u.uCamPos, camX, camY, camZ);
+          gl.uniform1f(roseProg.u.uTime, el);
+          gl.drawElements(gl.TRIANGLES, roseMesh.count, gl.UNSIGNED_SHORT, 0);
         }
 
-        // 6) Chữ cong "I LOVE YOU" 2 mặt quanh trụ đĩa
-        if (el >= CONFIG.TEXT_START && TEXT_N > 0) {
-          const textAlpha = easeInOut((el - CONFIG.TEXT_START) / CONFIG.TEXT_DUR);
-          const tSize = Math.max(1, Math.round(2 * pScale));
-          for (let i = 0; i < TEXT_N; i++) {
-            const x = textX[i];
-            const y = textY[i];
-            const z = textZ[i];
-            const x1 = x * cyw + z * syw;
-            const z1 = -x * syw + z * cyw;
-            const y2 = y * cp - z1 * sp;
-            const z2 = y * sp + z1 * cp;
-            const depth = CONFIG.CAM_DIST - z2;
-            if (depth <= 0.5) continue;
+        // 5) Trái tim 3D rỗng tâm (normal alpha + depth test để giữ độ sâu nhung mịn)
+        useProg(particleProg);
+        drawParticleGroup(heartMainPts, false, true, pUni);
 
-            const sc = fov / depth;
-            const sx = (centerX + x1 * sc) | 0;
-            const sy = (centerY - y2 * sc) | 0;
-            if (sx < -4 || sx >= cw + 4 || sy < -4 || sy >= ch + 4) continue;
+        // 6) Lớp hạt sáng additive (lõi tim + ruy-băng vàng đôi + đĩa lấp lánh + sương hoa + bụi bokeh)
+        drawParticleGroup(addPts, true, false, pUni);
 
-            const frontF = clamp((z1 / CONFIG.TEXT_RADIUS + 1) * 0.5, 0, 1);
-            const shade = (0.36 + 0.64 * frontF) * textAlpha;
-            const rr = Math.min(255, (textR[i] * shade) | 0);
-            const gg = Math.min(255, (textG[i] * shade) | 0);
-            const bb = Math.min(255, (textB[i] * shade) | 0);
-            plotPixel(sx, sy, z2, packRGBA(rr, gg, bb), tSize);
-          }
+        // 7) Chữ cong "I Love You" 2 mặt sắc nét độ phân giải cao
+        if (textAlpha > 0.01) {
+          gl.depthMask(false);
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+          useProg(textProg);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, textResources.tex);
+          bindAttr(textProg.a.aPos, textResources.pos, 3);
+          bindAttr(textProg.a.aNormal, textResources.norm, 3);
+          bindAttr(textProg.a.aUv, textResources.uv, 2);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, textResources.idx);
+          gl.uniformMatrix4fv(textProg.u.uVP, false, vp);
+          gl.uniformMatrix4fv(textProg.u.uModel, false, model);
+          gl.uniform1i(textProg.u.uTex, 0);
+          gl.uniform1f(textProg.u.uAlpha, textAlpha);
+          gl.uniform1f(textProg.u.uTime, el);
+          gl.uniform1f(textProg.u.uRadius, CONFIG.TEXT_RADIUS_BOT);
+          gl.drawElements(gl.TRIANGLES, textResources.count, gl.UNSIGNED_SHORT, 0);
+
+          // Bụi lấp lánh dọc viền chữ I Love You
+          useProg(particleProg);
+          drawParticleGroup(textResources.sparkles, true, false, pUni);
         }
 
-        ctx.putImageData(imgData, 0, 0);
-        requestAnimationFrame(renderFrame);
+        gl.depthMask(true);
+        requestAnimationFrame(render);
       }
 
-      requestAnimationFrame(renderFrame);
+      requestAnimationFrame(render);
     })();
   </script>
 </body>
