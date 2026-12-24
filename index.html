@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="I love" />
+  <meta property="og:description" content="Chạm để mở món quà nhỏ kèm nhạc." />
+  <title>I love</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pink-soft: #ffb5d5;
+      --pink-glow: rgba(242, 138, 188, 0.45);
+      --glass-bg: rgba(18, 12, 22, 0.62);
+      --glass-border: rgba(255, 198, 226, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #000000;
+      color: #fff5fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #sceneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      image-rendering: auto;
+    }
+
+    #sceneCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Màn hình chào để trình duyệt điện thoại cho phép phát nhạc ngay khi chạm */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 44%, rgba(56, 22, 42, 0.46) 0%, rgba(0, 0, 0, 0.80) 68%, rgba(0, 0, 0, 0.92) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      width: min(320px, 88vw);
+      padding: 30px 24px 26px;
+      border-radius: 26px;
+      text-align: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 36px rgba(242, 138, 188, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .intro-heart {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: softBeat 1.8s ease-in-out infinite;
+    }
+
+    .intro-heart svg {
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(0 0 14px rgba(255, 136, 190, 0.72));
+    }
+
+    @keyframes softBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.1); }
+      34% { transform: scale(0.98); }
+      50% { transform: scale(1.07); }
+    }
+
+    .intro-title {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #ffe8f3;
+    }
+
+    .intro-sub {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 224, 238, 0.76);
+    }
+
+    #openGiftBtn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 34px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #210915;
+      background: linear-gradient(135deg, #ffd1e5 0%, #f592c2 55%, #f7d98c 100%);
+      box-shadow: 0 8px 26px var(--pink-glow), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    #openGiftBtn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 30px rgba(242, 138, 188, 0.62);
+    }
+
+    #openGiftBtn:active {
+      transform: scale(0.96);
+    }
+
+    /* Thanh điều khiển nổi gọn gàng phía dưới */
+    #controls {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(16, 12, 20, 0.56);
+      border: 1px solid rgba(255, 210, 232, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #controls.visible {
+      opacity: 0.88;
+      pointer-events: auto;
+    }
+
+    #controls:hover {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffe8f3;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.14s ease, color 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 168, 206, 0.22);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.91);
+    }
+
+    .ctrl-btn.active {
+      color: #ff9ec9;
+      background: rgba(255, 168, 206, 0.16);
+    }
+
+    .ctrl-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 220, 236, 0.16);
+    }
+
+    #audioToast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #ffe8f3;
+      background: rgba(34, 16, 26, 0.84);
+      border: 1px solid rgba(255, 190, 220, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #audioToast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sceneCanvas" aria-label="Hoạt ảnh trái tim 3D I love you"></canvas>
+
+  <div id="introOverlay" role="dialog" aria-modal="true" aria-label="Mở quà">
+    <div class="intro-card">
+      <div class="intro-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="url(#heartGrad)">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd9ea" />
+              <stop offset="55%" stop-color="#f28abc" />
+              <stop offset="100%" stop-color="#d85b92" />
+            </linearGradient>
+          </defs>
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <h1 class="intro-title">I love</h1>
+      <p class="intro-sub">Bật âm lượng và chạm bên dưới<br />để mở món quà nhỏ này nhé.</p>
+      <button id="openGiftBtn" type="button">Mở quà</button>
+    </div>
+  </div>
+
+  <div id="audioToast" role="status" aria-live="polite"></div>
+
+  <div id="controls" aria-label="Điều khiển">
+    <button id="pauseBtn" class="ctrl-btn" type="button" title="Tạm dừng / Tiếp tục (Space)" aria-label="Tạm dừng hoặc tiếp tục">
+      <svg id="pauseIcon" viewBox="0 0 24 24">
+        <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+      </svg>
+      <svg id="playIcon" viewBox="0 0 24 24" style="display:none">
+        <polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none"></polygon>
+      </svg>
+    </button>
+
+    <button id="replayBtn" class="ctrl-btn" type="button" title="Xem lại từ đầu (R)" aria-label="Xem lại từ đầu">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <polyline points="3 3 3 8 8 8"></polyline>
+      </svg>
+    </button>
+
+    <div class="ctrl-sep"></div>
+
+    <button id="muteBtn" class="ctrl-btn active" type="button" title="Bật / Tắt nhạc (M)" aria-label="Bật hoặc tắt nhạc">
+      <svg id="soundOnIcon" viewBox="0 0 24 24">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+    </button>
+
+    <button id="fullBtn" class="ctrl-btn" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">
+      <svg viewBox="0 0 24 24">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+    </button>
+  </div>
+
+  <audio id="bgMusic" src="nhacc.mp3" preload="auto" loop playsinline></audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // ===================== CẤU HÌNH CẢNH 3D & THỜI GIAN =====================
+      const CONFIG = {
+        TEXT_CONTENT: "I  LOVE  YOU",
+        MUSIC_VOLUME: 0.78,
+
+        BASE_DIM: 760,
+        FOV: 860,
+        CAM_DIST: 9.15,
+        CAM_PITCH: 0.29, // ~16.6° nhìn hơi chếch từ trên xuống
+
+        FLOOR_Y: -1.70,
+        DISC_RADIUS: 3.05,
+        TEXT_RADIUS: 2.52,
+        TEXT_HEIGHT: 0.42,
+        ROSE_RADIUS: 1.98,
+        N_ROSES: 9,
+
+        HEART_CY: 0.90,
+        HEART_SCALE: 1.90,
+
+        HEART_GROW_END: 3.2,
+        RIBBON_START: 3.05,
+        RIBBON_DUR: 1.75,
+        ROSES_START: 4.45,
+        ROSE_STAGGER: 0.17,
+        ROSE_GROW_DUR: 0.95,
+        TEXT_START: 5.15,
+        TEXT_DUR: 1.4,
+        GROW_TOTAL: 6.65,
+
+        SPIN_DUR: 5.8,
+        SWAY_DUR: 8.4,
+        SWAY_AMP: 0.30
+      };
+
+      // Bộ sinh số ngẫu nhiên có seed để bố cục giống nhau mỗi lần mở
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rng = createRng(42026);
+      const randRange = (a, b) => a + (b - a) * rng();
+      const randInt = (a, b) => Math.floor(randRange(a, b));
+      const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+      const easeInOut = (u) => {
+        u = clamp(u, 0, 1);
+        return u * u * (3 - 2 * u);
+      };
+      const easeOutCubic = (u) => {
+        u = clamp(u, 0, 1);
+        return 1 - (1 - u) * (1 - u) * (1 - u);
+      };
+
+      function weightedPickIndex(probs) {
+        const r = rng();
+        let acc = 0;
+        for (let i = 0; i < probs.length; i++) {
+          acc += probs[i];
+          if (r <= acc) return i;
+        }
+        return probs.length - 1;
+      }
+
+      // Kiểm tra endian để đóng gói màu RGBA vào Uint32Array chuẩn
+      const isLittleEndian = (() => {
+        const buf = new ArrayBuffer(4);
+        new Uint32Array(buf)[0] = 0x0a0b0c0d;
+        return new Uint8Array(buf)[0] === 0x0d;
+      })();
+
+      const packRGBA = isLittleEndian
+        ? (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r
+        : (r, g, b) => (r << 24) | (g << 16) | (b << 8) | 255;
+
+      // ===================== DOM & CANVAS =====================
+      const canvas = document.getElementById("sceneCanvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const introOverlay = document.getElementById("introOverlay");
+      const openGiftBtn = document.getElementById("openGiftBtn");
+      const controls = document.getElementById("controls");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const pauseIcon = document.getElementById("pauseIcon");
+      const playIcon = document.getElementById("playIcon");
+      const replayBtn = document.getElementById("replayBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const soundOnIcon = document.getElementById("soundOnIcon");
+      const soundOffIcon = document.getElementById("soundOffIcon");
+      const fullBtn = document.getElementById("fullBtn");
+      const audioToast = document.getElementById("audioToast");
+      const bgMusic = document.getElementById("bgMusic");
+
+      bgMusic.volume = CONFIG.MUSIC_VOLUME;
+
+      // Ẩn nút toàn màn hình nếu trình duyệt không hỗ trợ (vd: iPhone Safari)
+      if (!document.documentElement.requestFullscreen) {
+        fullBtn.style.display = "none";
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        audioToast.textContent = msg;
+        audioToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => audioToast.classList.remove("show"), 3200);
+      }
+
+      // Bộ đệm pixel cho renderer Z-buffer
+      let cw = 760;
+      let ch = 760;
+      let scaleFactor = 1;
+      let centerX = 380;
+      let centerY = 370;
+      let fov = CONFIG.FOV;
+      let imgData = null;
+      let buf32 = null;
+      let zbuf = null;
+
+      // Sao nền (tọa độ chuẩn hóa [0..1] để luôn phủ kín mọi màn hình)
+      const N_STARS = 290;
+      const starU = new Float32Array(N_STARS);
+      const starV = new Float32Array(N_STARS);
+      const starSize = new Uint8Array(N_STARS);
+      const starPhase = new Float32Array(N_STARS);
+      const starSpeed = new Float32Array(N_STARS);
+      const starR = new Uint8Array(N_STARS);
+      const starG = new Uint8Array(N_STARS);
+      const starB = new Uint8Array(N_STARS);
+
+      function buildStars() {
+        const pal = [
+          [255, 255, 255],
+          [222, 226, 248],
+          [178, 182, 210],
+          [138, 142, 170],
+          [242, 215, 232]
+        ];
+        const sizes = [1, 1, 1, 2, 2, 2, 3];
+        for (let i = 0; i < N_STARS; i++) {
+          starU[i] = rng();
+          starV[i] = rng();
+          starSize[i] = pick(sizes);
+          starPhase[i] = randRange(0, Math.PI * 2);
+          starSpeed[i] = randRange(0.95, 3.15);
+          const c = pick(pal);
+          starR[i] = c[0];
+          starG[i] = c[1];
+          starB[i] = c[2];
+        }
+      }
+
+      function resizeCanvas() {
+        const vw = Math.max(320, window.innerWidth || 760);
+        const vh = Math.max(320, window.innerHeight || 760);
+        const aspect = vw / vh;
+        // Giữ độ phân giải nội bộ tối ưu (~760–920px cạnh dài) để vừa nét vừa mượt 60 FPS
+        const maxSide = 860;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+        let tw = Math.round(vw * dpr);
+        let th = Math.round(vh * dpr);
+        if (Math.max(tw, th) > maxSide) {
+          if (aspect >= 1) {
+            tw = maxSide;
+            th = Math.round(maxSide / aspect);
+          } else {
+            th = maxSide;
+            tw = Math.round(maxSide * aspect);
+          }
+        }
+        cw = Math.max(280, tw);
+        ch = Math.max(280, th);
+        canvas.width = cw;
+        canvas.height = ch;
+
+        // Tự co giãn FOV để đĩa và trái tim nằm gọn cả trên điện thoại dọc lẫn máy tính
+        const minSide = Math.min(cw, ch);
+        scaleFactor = aspect < 0.78 ? (cw / 680) : (minSide / CONFIG.BASE_DIM);
+        fov = CONFIG.FOV * scaleFactor;
+        centerX = cw * 0.5;
+        centerY = ch * (aspect < 0.78 ? 0.47 : 0.495);
+
+        imgData = ctx.createImageData(cw, ch);
+        buf32 = new Uint32Array(imgData.data.buffer);
+        zbuf = new Float32Array(cw * ch);
+      }
+
+      // ===================== DỰNG ĐĨA TRÒN HẠT =====================
+      const DISC_FILL = 3850;
+      const DISC_RIM = 440;
+      const DISC_N = DISC_FILL + DISC_RIM;
+      const discX = new Float32Array(DISC_N);
+      const discY = new Float32Array(DISC_N);
+      const discZ = new Float32Array(DISC_N);
+      const discR = new Float32Array(DISC_N);
+      const discG = new Float32Array(DISC_N);
+      const discB = new Float32Array(DISC_N);
+      const discS = new Uint8Array(DISC_N);
+
+      function buildDisc() {
+        const sizeOpts = [2, 2, 2, 3];
+        for (let i = 0; i < DISC_N; i++) {
+          let r, th;
+          if (i < DISC_FILL) {
+            r = CONFIG.DISC_RADIUS * Math.sqrt(rng());
+            th = randRange(0, Math.PI * 2);
+          } else {
+            const j = i - DISC_FILL;
+            r = randRange(CONFIG.DISC_RADIUS - 0.045, CONFIG.DISC_RADIUS + 0.015);
+            th = (j / DISC_RIM) * Math.PI * 2 + randRange(-0.012, 0.012);
+          }
+          discX[i] = r * Math.cos(th);
+          discZ[i] = r * Math.sin(th);
+          discY[i] = CONFIG.FLOOR_Y + randRange(-0.016, 0.016);
+
+          const glow = clamp(1 - Math.pow(r / CONFIG.DISC_RADIUS, 1.35), 0, 1);
+          const shade = randRange(0.56, 1.06);
+          discR[i] = clamp((134 + 54 * glow) * shade + randRange(-8, 12), 45, 232);
+          discG[i] = clamp((124 + 42 * glow) * shade + randRange(-8, 10), 42, 216);
+          discB[i] = clamp((140 + 48 * glow) * shade + randRange(-8, 12), 50, 236);
+          discS[i] = pick(sizeOpts);
+        }
+      }
+
+      // ===================== DỰNG TRÁI TIM 3D RỖNG TÂM =====================
+      const H_SHELL = 6200;
+      const H_RIM = 1150;
+      const H_CORE = 310;
+      const HEART_N = H_SHELL + H_RIM + H_CORE;
+      const heartX = new Float32Array(HEART_N);
+      const heartY = new Float32Array(HEART_N);
+      const heartZ = new Float32Array(HEART_N);
+      const heartHN = new Float32Array(HEART_N);
+      const heartR = new Float32Array(HEART_N);
+      const heartG = new Float32Array(HEART_N);
+      const heartB = new Float32Array(HEART_N);
+      const heartS = new Uint8Array(HEART_N);
+      const heartPhase = new Float32Array(HEART_N);
+
+      function sampleHeart2D(t) {
+        const s = Math.sin(t);
+        const hx = 16 * s * s * s;
+        const hy =
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t) +
+          2.5;
+        return [hx / 16, hy / 16];
+      }
+
+      function buildHeart() {
+        const palette = [
+          [255, 168, 206],
+          [242, 138, 188],
+          [224, 96, 152],
+          [196, 114, 158],
+          [255, 214, 234],
+          [162, 82, 124],
+          [122, 62, 95],
+          [255, 240, 248]
+        ];
+        const probs = [0.24, 0.19, 0.14, 0.14, 0.12, 0.08, 0.05, 0.04];
+        const sizeOpts = [2, 2, 2, 3];
+
+        let yMin = Infinity;
+        let yMax = -Infinity;
+
+        for (let i = 0; i < HEART_N; i++) {
+          const t = randRange(0, Math.PI * 2);
+          const [hx, hy] = sampleHeart2D(t);
+          let rr, zz;
+
+          if (i < H_SHELL) {
+            rr = rng() < 0.74
+              ? 0.70 + 0.30 * Math.pow(rng(), 0.55)
+              : 0.35 + 0.65 * Math.pow(rng(), 0.45);
+            const sign = rng() < 0.5 ? -1 : 1;
+            const maxZ = 0.48 * Math.sqrt(clamp(1 - Math.pow(rr, 2.3), 0, 1));
+            zz = sign * maxZ * randRange(0.72, 1.0);
+          } else if (i < H_SHELL + H_RIM) {
+            rr = randRange(0.95, 1.02);
+            zz = randRange(-0.085, 0.085);
+          } else {
+            rr = randRange(0.08, 0.41);
+            const sign = rng() < 0.5 ? -1 : 1;
+            const maxZ = 0.42 * Math.sqrt(clamp(1 - rr * rr, 0, 1));
+            zz = sign * maxZ * randRange(0.2, 0.9);
+          }
+
+          const x = hx * rr * CONFIG.HEART_SCALE;
+          const y = hy * rr * CONFIG.HEART_SCALE + CONFIG.HEART_CY;
+          const z = zz * CONFIG.HEART_SCALE;
+
+          heartX[i] = x;
+          heartY[i] = y;
+          heartZ[i] = z;
+          if (y < yMin) yMin = y;
+          if (y > yMax) yMax = y;
+
+          const p = palette[weightedPickIndex(probs)];
+          const edgeBoost = 0.72 + 0.34 * clamp(rr, 0, 1);
+          heartR[i] = clamp(p[0] * edgeBoost, 0, 255);
+          heartG[i] = clamp(p[1] * edgeBoost, 0, 255);
+          heartB[i] = clamp(p[2] * edgeBoost, 0, 255);
+          heartS[i] = pick(sizeOpts);
+          heartPhase[i] = randRange(0, Math.PI * 2);
+        }
+
+        const span = Math.max(1e-5, yMax - yMin);
+        for (let i = 0; i < HEART_N; i++) {
+          heartHN[i] = (heartY[i] - yMin) / span;
+        }
+      }
+
+      // ===================== DỰNG DẢI RUY-BĂNG VÀNG =====================
+      const RIB_PER_STRAND = 780;
+      const RIB_N = RIB_PER_STRAND * 2;
+      const ribPhi = new Float32Array(RIB_N);
+      const ribStrand = new Uint8Array(RIB_N);
+      const ribJr = new Float32Array(RIB_N);
+      const ribJy = new Float32Array(RIB_N);
+      const ribOrder = new Float32Array(RIB_N);
+      const ribR = new Float32Array(RIB_N);
+      const ribG = new Float32Array(RIB_N);
+      const ribB = new Float32Array(RIB_N);
+      const ribS = new Uint8Array(RIB_N);
+
+      function buildRibbon() {
+        const pal = [
+          [255, 232, 128],
+          [255, 245, 185],
+          [238, 194, 78],
+          [198, 152, 48],
+          [165, 124, 38]
+        ];
+        const probs = [0.35, 0.20, 0.25, 0.13, 0.07];
+        const sizeOpts = [2, 2, 3];
+
+        let idx = 0;
+        for (let st = 0; st < 2; st++) {
+          for (let j = 0; j < RIB_PER_STRAND; j++) {
+            const phi = -Math.PI + (j / RIB_PER_STRAND) * Math.PI * 2;
+            ribPhi[idx] = phi;
+            ribStrand[idx] = st;
+            ribJr[idx] = randRange(-0.045, 0.045);
+            ribJy[idx] = randRange(-0.032, 0.032);
+            ribOrder[idx] = (phi + Math.PI) / (Math.PI * 2);
+            const c = pal[weightedPickIndex(probs)];
+            ribR[idx] = c[0];
+            ribG[idx] = c[1];
+            ribB[idx] = c[2];
+            ribS[idx] = pick(sizeOpts);
+            idx++;
+          }
+        }
+      }
+
+      // ===================== DỰNG VÒNG 9 HOA HỒNG =====================
+      const roseXArr = [];
+      const roseYArr = [];
+      const roseZArr = [];
+      const roseRArr = [];
+      const roseGArr = [];
+      const roseBArr = [];
+      const roseSArr = [];
+      const roseIdArr = [];
+      const rosePartArr = [];
+      const roseProgArr = [];
+
+      function pushRosePoint(x, y, z, r, g, b, s, id, part, prog) {
+        roseXArr.push(x);
+        roseYArr.push(y);
+        roseZArr.push(z);
+        roseRArr.push(clamp(r, 0, 255));
+        roseGArr.push(clamp(g, 0, 255));
+        roseBArr.push(clamp(b, 0, 255));
+        roseSArr.push(s);
+        roseIdArr.push(id);
+        rosePartArr.push(part);
+        roseProgArr.push(prog);
+      }
+
+      function buildRoses() {
+        const palettes = [
+          [
+            [255, 58, 102],
+            [220, 28, 72],
+            [168, 16, 48],
+            [112, 10, 34],
+            [255, 140, 168]
+          ],
+          [
+            [255, 122, 162],
+            [228, 74, 122],
+            [176, 44, 86],
+            [120, 26, 58],
+            [255, 188, 212]
+          ]
+        ];
+        const petalSizes = [2, 3, 3];
+
+        for (let i = 0; i < CONFIG.N_ROSES; i++) {
+          const ang = 0.36 + (i * Math.PI * 2) / CONFIG.N_ROSES + randRange(-0.07, 0.07);
+          const rr = CONFIG.ROSE_RADIUS + randRange(-0.10, 0.12);
+          const bx = rr * Math.cos(ang);
+          const bz = rr * Math.sin(ang);
+          const stemH = randRange(0.62, 0.94);
+          const bend = randRange(0.05, 0.11);
+          const dirX = Math.cos(ang);
+          const dirZ = Math.sin(ang);
+          const tanX = -dirZ;
+          const tanZ = dirX;
+
+          // Thân hoa (part = 0)
+          const nStem = 46;
+          for (let k = 0; k < nStem; k++) {
+            const u = k / (nStem - 1);
+            const sx = bx + dirX * bend * Math.pow(u, 1.6) + randRange(-0.015, 0.015);
+            const sz = bz + dirZ * bend * Math.pow(u, 1.6) + randRange(-0.015, 0.015);
+            const sy = CONFIG.FLOOR_Y + u * stemH;
+            pushRosePoint(
+              sx, sy, sz,
+              randRange(32, 62), randRange(95, 148), randRange(36, 66),
+              2, i, 0, u
+            );
+          }
+
+          // 2 Lá xanh (part = 1)
+          const leafDefs = [[0.38, -1], [0.60, 1]];
+          for (let li = 0; li < leafDefs.length; li++) {
+            const [lh, side] = leafDefs[li];
+            const cxL = bx + dirX * bend * Math.pow(lh, 1.6);
+            const czL = bz + dirZ * bend * Math.pow(lh, 1.6);
+            const cyL = CONFIG.FLOOR_Y + lh * stemH;
+            for (let k = 0; k < 30; k++) {
+              const lu = rng();
+              const lw = randRange(-1, 1) * (1 - lu) * 0.09;
+              const ll = lu * 0.24;
+              const lx = cxL + tanX * side * ll + dirX * lw;
+              const lz = czL + tanZ * side * ll + dirZ * lw;
+              const ly = cyL + 0.07 * lu - 0.03 * lu * lu;
+              pushRosePoint(
+                lx, ly, lz,
+                randRange(40, 74), randRange(118, 175), randRange(46, 78),
+                2, i, 1, lh + 0.05 * li
+              );
+            }
+          }
+
+          // Bông hồng xếp cánh xoắn ốc (part = 2)
+          const hx = bx + dirX * bend;
+          const hz = bz + dirZ * bend;
+          const hy = CONFIG.FLOOR_Y + stemH;
+          const roseR = randRange(0.22, 0.28);
+          const pal = palettes[i % 2];
+          const phaseOffset = randRange(0, Math.PI * 2);
+
+          const nPetals = 185;
+          const nCup = 45;
+          const total = nPetals + nCup;
+
+          for (let k = 0; k < nPetals; k++) {
+            const u = k / (nPetals - 1);
+            const ga = k * 2.3999632 + phaseOffset;
+            const rad = roseR * Math.pow(u, 0.62) * (1 + 0.16 * Math.sin(5 * ga));
+            const px = hx + rad * Math.cos(ga);
+            const pz = hz + rad * Math.sin(ga);
+            const py = hy + 0.02 + 0.15 * Math.sqrt(u) + 0.03 * Math.cos(5 * ga) - 0.10 * Math.pow(u, 2.2);
+
+            const ci = clamp(Math.floor((1 - u) * 3.4), 0, 3);
+            const base = rng() < 0.20 ? pal[4] : pal[ci];
+            pushRosePoint(
+              px, py, pz,
+              base[0] + randRange(-14, 14),
+              base[1] + randRange(-14, 14),
+              base[2] + randRange(-14, 14),
+              pick(petalSizes), i, 2, k / (total - 1)
+            );
+          }
+
+          for (let k = 0; k < nCup; k++) {
+            const uc = rng();
+            const ac = randRange(0, Math.PI * 2);
+            const rc = roseR * 0.68 * Math.sqrt(uc);
+            const px = hx + rc * Math.cos(ac);
+            const pz = hz + rc * Math.sin(ac);
+            const py = hy - 0.06 + 0.12 * uc;
+            const base = rng() < 0.18 ? pal[4] : pal[2];
+            pushRosePoint(
+              px, py, pz,
+              base[0] + randRange(-14, 14),
+              base[1] + randRange(-14, 14),
+              base[2] + randRange(-14, 14),
+              pick(petalSizes), i, 2, (nPetals + k) / (total - 1)
+            );
+          }
+        }
+      }
+
+      // ===================== DỰNG VÒNG CHỮ "I LOVE YOU" 2 MẶT =====================
+      const textXArr = [];
+      const textYArr = [];
+      const textZArr = [];
+      const textRArr = [];
+      const textGArr = [];
+      const textBArr = [];
+
+      function buildTextRing() {
+        const off = document.createElement("canvas");
+        off.width = 960;
+        off.height = 120;
+        const octx = off.getContext("2d");
+        octx.fillStyle = "#000";
+        octx.fillRect(0, 0, off.width, off.height);
+        octx.font = 'bold 46px Georgia, "Times New Roman", "Liberation Serif", serif';
+        octx.fillStyle = "#fff";
+        octx.textBaseline = "top";
+        octx.fillText(CONFIG.TEXT_CONTENT, 24, 24);
+
+        const raw = octx.getImageData(0, 0, off.width, off.height).data;
+        let minX = off.width, minY = off.height, maxX = -1, maxY = -1;
+        for (let y = 0; y < off.height; y++) {
+          for (let x = 0; x < off.width; x++) {
+            const v = raw[(y * off.width + x) * 4];
+            if (v > 35) {
+              if (x < minX) minX = x;
+              if (y < minY) minY = y;
+              if (x > maxX) maxX = x;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < minX) return;
+
+        const cropW = maxX - minX + 1;
+        const cropH = maxY - minY + 1;
+        const targetH = 20;
+        const targetW = Math.max(84, Math.round(targetH * (cropW / cropH)));
+
+        const sm = document.createElement("canvas");
+        sm.width = targetW;
+        sm.height = targetH;
+        const sctx = sm.getContext("2d");
+        sctx.drawImage(off, minX, minY, cropW, cropH, 0, 0, targetW, targetH);
+        const sdata = sctx.getImageData(0, 0, targetW, targetH).data;
+
+        const spanAngle = 2.08;
+        const centers = [0, Math.PI];
+
+        for (let r = 0; r < targetH; r++) {
+          for (let c = 0; c < targetW; c++) {
+            const val = sdata[(r * targetW + c) * 4];
+            if (val <= 90) continue;
+            const lum = val / 255;
+            const u = c / Math.max(1, targetW - 1) - 0.5;
+            const py = CONFIG.FLOOR_Y + 0.09 + (1 - r / Math.max(1, targetH - 1)) * CONFIG.TEXT_HEIGHT;
+            const br = 0.72 + 0.28 * lum;
+
+            for (let ci = 0; ci < centers.length; ci++) {
+              const theta = centers[ci] + u * spanAngle;
+              textXArr.push(CONFIG.TEXT_RADIUS * Math.sin(theta));
+              textZArr.push(CONFIG.TEXT_RADIUS * Math.cos(theta));
+              textYArr.push(py);
+              textRArr.push(clamp(245 * br, 0, 255));
+              textGArr.push(clamp(212 * br, 0, 255));
+              textBArr.push(clamp(228 * br, 0, 255));
+            }
+          }
+        }
+      }
+
+      // Khởi tạo dữ liệu cảnh 3D
+      buildStars();
+      buildDisc();
+      buildHeart();
+      buildRibbon();
+      buildRoses();
+      buildTextRing();
+
+      const ROSE_N = roseXArr.length;
+      const roseX = Float32Array.from(roseXArr);
+      const roseY = Float32Array.from(roseYArr);
+      const roseZ = Float32Array.from(roseZArr);
+      const roseR = Float32Array.from(roseRArr);
+      const roseG = Float32Array.from(roseGArr);
+      const roseB = Float32Array.from(roseBArr);
+      const roseS = Uint8Array.from(roseSArr);
+      const roseId = Uint8Array.from(roseIdArr);
+      const rosePart = Uint8Array.from(rosePartArr);
+      const roseProg = Float32Array.from(roseProgArr);
+
+      const TEXT_N = textXArr.length;
+      const textX = Float32Array.from(textXArr);
+      const textY = Float32Array.from(textYArr);
+      const textZ = Float32Array.from(textZArr);
+      const textR = Float32Array.from(textRArr);
+      const textG = Float32Array.from(textGArr);
+      const textB = Float32Array.from(textBArr);
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      // ===================== VẼ PIXEL Z-BUFFER SIÊU NHANH =====================
+      function plotPixel(sx, sy, sz, packedColor, size) {
+        if (size <= 1) {
+          if (sx >= 0 && sx < cw && sy >= 0 && sy < ch) {
+            const idx = sy * cw + sx;
+            if (sz >= zbuf[idx]) {
+              zbuf[idx] = sz;
+              buf32[idx] = packedColor;
+            }
+          }
+          return;
+        }
+        const off = -(size >> 1);
+        const y0 = Math.max(0, sy + off);
+        const y1 = Math.min(ch - 1, sy + off + size - 1);
+        const x0 = Math.max(0, sx + off);
+        const x1 = Math.min(cw - 1, sx + off + size - 1);
+        for (let py = y0; py <= y1; py++) {
+          let row = py * cw;
+          for (let px = x0; px <= x1; px++) {
+            const idx = row + px;
+            if (sz >= zbuf[idx]) {
+              zbuf[idx] = sz;
+              buf32[idx] = packedColor;
+            }
+          }
+        }
+      }
+
+      function projectAndPlot(x, y, z, r, g, b, baseSize, cyw, syw, cp, sp, pScale) {
+        const x1 = x * cyw + z * syw;
+        const z1 = -x * syw + z * cyw;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+
+        const depth = CONFIG.CAM_DIST - z2;
+        if (depth <= 0.5) return;
+
+        const sc = fov / depth;
+        const sx = (centerX + x1 * sc) | 0;
+        const sy = (centerY - y2 * sc) | 0;
+        if (sx < -4 || sx >= cw + 4 || sy < -4 || sy >= ch + 4) return;
+
+        const shade = clamp(0.76 + 0.28 * ((z1 + 2.5) / 5.0), 0.55, 1.06);
+        const rr = Math.min(255, (r * shade) | 0);
+        const gg = Math.min(255, (g * shade) | 0);
+        const bb = Math.min(255, (b * shade) | 0);
+
+        const size = Math.max(1, Math.round(baseSize * pScale));
+        plotPixel(sx, sy, z2, packRGBA(rr, gg, bb), size);
+      }
+
+      function drawStars(t) {
+        const black = packRGBA(0, 0, 0);
+        buf32.fill(black);
+        zbuf.fill(-1e9);
+
+        const sScale = clamp(scaleFactor, 0.72, 1.15);
+        for (let i = 0; i < N_STARS; i++) {
+          const tw = 0.44 + 0.56 * (0.5 + 0.5 * Math.sin(t * starSpeed[i] + starPhase[i]));
+          const r = Math.min(255, (starR[i] * tw) | 0);
+          const g = Math.min(255, (starG[i] * tw) | 0);
+          const b = Math.min(255, (starB[i] * tw) | 0);
+          const col = packRGBA(r, g, b);
+
+          const x0 = (starU[i] * cw) | 0;
+          const y0 = (starV[i] * ch) | 0;
+          const sz = Math.max(1, Math.round(starSize[i] * sScale));
+          const xMax = Math.min(cw, x0 + sz);
+          const yMax = Math.min(ch, y0 + sz);
+          for (let py = y0; py < yMax; py++) {
+            const row = py * cw;
+            for (let px = x0; px < xMax; px++) {
+              buf32[row + px] = col;
+            }
+          }
+        }
+      }
+
+      // ===================== TRẠNG THÁI HOẠT ẢNH & TƯƠNG TÁC =====================
+      const state = {
+        started: false,
+        mode: "idle", // idle -> grow -> spin -> sway
+        paused: false,
+        prevMode: "grow",
+        start: 0,
+        modeStart: 0,
+        pauseTime: 0,
+        idleTime: 0,
+        yaw: 0,
+        baseYaw: 0,
+        dragYawOffset: 0,
+        dragPitchOffset: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        muted: false
+      };
+
+      function startGift() {
+        const now = performance.now() / 1000;
+        state.started = true;
+        state.mode = "grow";
+        state.paused = false;
+        state.start = now;
+        state.modeStart = now;
+        state.yaw = 0;
+        state.baseYaw = 0;
+        state.dragYawOffset = 0;
+        state.dragPitchOffset = 0;
+
+        introOverlay.classList.add("hidden");
+        controls.classList.add("visible");
+        updatePauseUI();
+
+        try {
+          bgMusic.currentTime = 0;
+          bgMusic.muted = state.muted;
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              showToast("Chạm biểu tượng loa ở dưới để bật nhạc nhé");
+            });
+          }
+        } catch (_err) {
+          showToast("Không tìm thấy file nhacc.mp3 cùng thư mục");
+        }
+      }
+
+      function updatePauseUI() {
+        pauseIcon.style.display = state.paused ? "none" : "block";
+        playIcon.style.display = state.paused ? "block" : "none";
+      }
+
+      function updateMuteUI() {
+        soundOnIcon.style.display = state.muted ? "none" : "block";
+        soundOffIcon.style.display = state.muted ? "block" : "none";
+        muteBtn.classList.toggle("active", !state.muted);
+      }
+
+      function togglePause() {
+        if (!state.started) return;
+        const now = performance.now() / 1000;
+        if (!state.paused) {
+          state.paused = true;
+          state.pauseTime = now;
+          state.prevMode = state.mode;
+          state.mode = "paused";
+          try { bgMusic.pause(); } catch (_e) {}
+        } else {
+          const dt = now - state.pauseTime;
+          state.start += dt;
+          state.modeStart += dt;
+          state.paused = false;
+          state.mode = state.prevMode;
+          if (!state.muted) {
+            try { bgMusic.play().catch(() => {}); } catch (_e) {}
+          }
+        }
+        updatePauseUI();
+      }
+
+      function replay() {
+        if (!state.started) {
+          startGift();
+          return;
+        }
+        const now = performance.now() / 1000;
+        state.paused = false;
+        state.mode = "grow";
+        state.start = now;
+        state.modeStart = now;
+        state.yaw = 0;
+        state.baseYaw = 0;
+        state.dragYawOffset = 0;
+        state.dragPitchOffset = 0;
+        updatePauseUI();
+        try {
+          bgMusic.currentTime = 0;
+          if (!state.muted) {
+            bgMusic.play().catch(() => {});
+          }
+        } catch (_e) {}
+      }
+
+      function toggleMute() {
+        state.muted = !state.muted;
+        bgMusic.muted = state.muted;
+        if (!state.muted && state.started && !state.paused) {
+          try { bgMusic.play().catch(() => {}); } catch (_e) {}
+        }
+        updateMuteUI();
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Bắt sự kiện nút & phím tắt
+      openGiftBtn.addEventListener("click", startGift);
+      pauseBtn.addEventListener("click", togglePause);
+      replayBtn.addEventListener("click", replay);
+      muteBtn.addEventListener("click", toggleMute);
+      fullBtn.addEventListener("click", toggleFullscreen);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!state.started) startGift();
+          else togglePause();
+        } else if (e.key === "r" || e.key === "R") {
+          replay();
+        } else if (e.key === "m" || e.key === "M") {
+          toggleMute();
+        }
+      });
+
+      // Kéo chuột / vuốt ngón tay để xoay thử mô hình 3D tự do
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!state.started) return;
+        state.dragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.dragYawOffset += dx * 0.008;
+        state.dragPitchOffset = clamp(state.dragPitchOffset + dy * 0.005, -0.22, 0.36);
+      });
+
+      function endDrag() {
+        state.dragging = false;
+      }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+
+      bgMusic.addEventListener("error", () => {
+        showToast("Hãy đặt file nhacc.mp3 cùng thư mục với index.html");
+      });
+
+      // ===================== VÒNG LẶP RENDER 3D =====================
+      function renderFrame(ms) {
+        const now = ms / 1000;
+
+        if (!state.started) {
+          drawStars(now);
+          ctx.putImageData(imgData, 0, 0);
+          requestAnimationFrame(renderFrame);
+          return;
+        }
+
+        let el;
+        if (state.mode === "paused") {
+          el = state.pauseTime - state.start;
+        } else {
+          el = now - state.start;
+          if (state.mode === "grow") {
+            if (el < CONFIG.HEART_GROW_END) {
+              const u = el / CONFIG.HEART_GROW_END;
+              state.yaw = -Math.PI * 2 * (1 - easeInOut(u));
+            } else {
+              state.yaw = 0;
+            }
+            if (el >= CONFIG.GROW_TOTAL) {
+              state.mode = "spin";
+              state.baseYaw = 0;
+              state.modeStart = now;
+            }
+          } else if (state.mode === "spin") {
+            const u = (now - state.modeStart) / CONFIG.SPIN_DUR;
+            if (u >= 1) {
+              state.yaw = state.baseYaw;
+              state.mode = "sway";
+              state.modeStart = now;
+            } else {
+              state.yaw = state.baseYaw + Math.PI * 2 * easeInOut(u);
+            }
+          } else if (state.mode === "sway") {
+            const u = now - state.modeStart;
+            if (u >= CONFIG.SWAY_DUR) {
+              state.yaw = state.baseYaw;
+              state.mode = "spin";
+              state.modeStart = now;
+            } else {
+              state.yaw =
+                state.baseYaw +
+                CONFIG.SWAY_AMP * Math.sin(u * ((Math.PI * 2) / (CONFIG.SWAY_DUR * 0.5)));
+            }
+          }
+        }
+
+        // Góc pitch tự nhẹ nhàng trở về góc mặc định khi thả tay
+        if (!state.dragging) {
+          state.dragPitchOffset *= 0.96;
+        }
+
+        const totalYaw = state.yaw + state.dragYawOffset;
+        const totalPitch = CONFIG.CAM_PITCH + state.dragPitchOffset;
+        const cyw = Math.cos(totalYaw);
+        const syw = Math.sin(totalYaw);
+        const cp = Math.cos(totalPitch);
+        const sp = Math.sin(totalPitch);
+        const pScale = clamp(scaleFactor * 0.98, 0.58, 1.05);
+
+        // 1) Nền sao lấp lánh
+        drawStars(el);
+
+        // 2) Đĩa tròn hạt xám-tím
+        for (let i = 0; i < DISC_N; i++) {
+          projectAndPlot(
+            discX[i], discY[i], discZ[i],
+            discR[i], discG[i], discB[i],
+            discS[i], cyw, syw, cp, sp, pScale
+          );
+        }
+
+        // 3) Trái tim 3D rỗng tâm mọc từ đáy lên + nhịp đập nhẹ
+        const hp = easeOutCubic(el / CONFIG.HEART_GROW_END);
+        const pulse =
+          el > CONFIG.HEART_GROW_END
+            ? 1 + 0.022 * Math.sin((el - CONFIG.HEART_GROW_END) * 2.6)
+            : 1;
+        const isGrowingHeart = el < CONFIG.HEART_GROW_END;
+
+        for (let i = 0; i < HEART_N; i++) {
+          if (heartHN[i] > hp) continue;
+          const hx = heartX[i] * pulse;
+          const hy = (heartY[i] - CONFIG.HEART_CY) * pulse + CONFIG.HEART_CY;
+          const hz = heartZ[i] * pulse;
+
+          const tw = 0.88 + 0.16 * Math.sin(el * 3.1 + heartPhase[i]);
+          let r = heartR[i] * tw;
+          let g = heartG[i] * tw;
+          let b = heartB[i] * tw;
+          if (isGrowingHeart && hp - heartHN[i] < 0.065) {
+            r += 48;
+            g += 48;
+            b += 48;
+          }
+
+          projectAndPlot(hx, hy, hz, r, g, b, heartS[i], cyw, syw, cp, sp, pScale);
+        }
+
+        // 4) Hai dải ruy-băng vàng uốn lượn quanh trái tim
+        if (el >= CONFIG.RIBBON_START) {
+          const rp = Math.min(1, (el - CONFIG.RIBBON_START) / CONFIG.RIBBON_DUR);
+          const ribDrawing = rp < 1;
+          for (let i = 0; i < RIB_N; i++) {
+            const ord = ribOrder[i];
+            if (ord > rp) continue;
+            const phi = ribPhi[i];
+            const stId = ribStrand[i];
+            const rx = (2.50 + ribJr[i]) * Math.cos(phi);
+            const rz = (1.64 + ribJr[i]) * Math.sin(phi);
+            const wave =
+              0.11 * Math.sin(3 * phi + stId * 1.45) +
+              0.045 * Math.sin(4 * phi - el * 2.1);
+            const ry = 0.54 + 0.14 * rx - 0.18 * Math.sin(phi) + wave + ribJy[i];
+
+            let r = ribR[i];
+            let g = ribG[i];
+            let b = ribB[i];
+            if (ribDrawing && rp - ord < 0.06) {
+              r += 55;
+              g += 55;
+              b += 55;
+            }
+            projectAndPlot(rx, ry, rz, r, g, b, ribS[i], cyw, syw, cp, sp, pScale);
+          }
+        }
+
+        // 5) Vòng 9 hoa hồng nở tuần tự quanh tâm đĩa
+        if (el >= CONFIG.ROSES_START) {
+          const rElapsed = el - CONFIG.ROSES_START;
+          for (let i = 0; i < ROSE_N; i++) {
+            const id = roseId[i];
+            const pI = (rElapsed - id * CONFIG.ROSE_STAGGER) / CONFIG.ROSE_GROW_DUR;
+            if (pI <= 0) continue;
+            if (pI < 1) {
+              const part = rosePart[i];
+              const prog = roseProg[i];
+              if (part === 0 && prog > Math.min(1, pI / 0.48)) continue;
+              if (part === 1 && prog > clamp((pI - 0.30) / 0.35, 0, 1)) continue;
+              if (part === 2 && prog > clamp((pI - 0.50) / 0.50, 0, 1)) continue;
+            }
+            projectAndPlot(
+              roseX[i], roseY[i], roseZ[i],
+              roseR[i], roseG[i], roseB[i],
+              roseS[i], cyw, syw, cp, sp, pScale
+            );
+          }
+        }
+
+        // 6) Chữ cong "I LOVE YOU" 2 mặt quanh trụ đĩa
+        if (el >= CONFIG.TEXT_START && TEXT_N > 0) {
+          const textAlpha = easeInOut((el - CONFIG.TEXT_START) / CONFIG.TEXT_DUR);
+          const tSize = Math.max(1, Math.round(2 * pScale));
+          for (let i = 0; i < TEXT_N; i++) {
+            const x = textX[i];
+            const y = textY[i];
+            const z = textZ[i];
+            const x1 = x * cyw + z * syw;
+            const z1 = -x * syw + z * cyw;
+            const y2 = y * cp - z1 * sp;
+            const z2 = y * sp + z1 * cp;
+            const depth = CONFIG.CAM_DIST - z2;
+            if (depth <= 0.5) continue;
+
+            const sc = fov / depth;
+            const sx = (centerX + x1 * sc) | 0;
+            const sy = (centerY - y2 * sc) | 0;
+            if (sx < -4 || sx >= cw + 4 || sy < -4 || sy >= ch + 4) continue;
+
+            const frontF = clamp((z1 / CONFIG.TEXT_RADIUS + 1) * 0.5, 0, 1);
+            const shade = (0.36 + 0.64 * frontF) * textAlpha;
+            const rr = Math.min(255, (textR[i] * shade) | 0);
+            const gg = Math.min(255, (textG[i] * shade) | 0);
+            const bb = Math.min(255, (textB[i] * shade) | 0);
+            plotPixel(sx, sy, z2, packRGBA(rr, gg, bb), tSize);
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>
